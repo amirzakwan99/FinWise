@@ -1,0 +1,2 @@
+# Project overview
+FinWise is a self-hosted, mobile-first personal finance application. Target personal use and small households, not regulated banking, payments, or investment execution. MYR and Asia/Kuala_Lumpur defaults; English and Malay; ISO currencies. MVP ends at 05. Later features are optional; never require paid services or real bank credentials. See phase files for scope and PROGRESS.md for state. Use fictional fixtures only.
