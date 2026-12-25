@@ -11,6 +11,6 @@ Baseline verified 2026-12-14: PHP 8.5 latest patch, Laravel 13 latest patch, off
 | PWA | Workbox or equivalent | phase 20 |
 | Integrations | Sanctum, OpenAPI, Laravel Notifications, optional Reverb/Echo | corresponding phases |
 | Operations | GitHub Actions/GHCR, Trivy, Gitleaks, Dependabot, Restic, k6, Mailpit, Horizon/Pulse | scoped by phase |
-| Optional | Scout/Meilisearch, Socialite, Telescope, Rector, RabbitMQ, S3-compatible storage, pgvector, Ollama, AI SDK, OCR/Tesseract, OpenTelemetry, Prometheus/Grafana/Loki/Alloy | require justification, compatible versions and resource measurement; no mandatory runtime dependency |
+| Optional | Scout/Meilisearch, Socialite, Telescope, Rector, RabbitMQ, S3-compatible storage, OpenTelemetry, Prometheus/Grafana/Loki/Alloy | require justification, compatible versions and resource measurement; no mandatory runtime dependency |
 
 Do not install every package upfront. Verify license, maintenance, vulnerability status and compatibility before adoption. Commit lockfiles; use reproducible installs and pinned image digests for releases.

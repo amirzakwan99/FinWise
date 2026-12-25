@@ -5,7 +5,7 @@ project: FinWise
 overall_status: IN_PROGRESS
 current_phase: null
 next_recommended_phase: "02"
-last_updated: 2026-12-25T15:20:05Z
+last_updated: 2026-12-25T15:21:29Z
 completed_phases: ["00", "01"]
 blocked_phases: []
 current_release: null
@@ -37,7 +37,6 @@ Phase files are canonical; update this derived index after each work session. St
 | [19 Household finance](docs/phases/PHASE-19-HOUSEHOLD.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
 | [20 Installable PWA enhancement](docs/phases/PHASE-20-PWA.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02 |
 | [21 Versioned API and integrations](docs/phases/PHASE-21-INTEGRATIONS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
-| [22 Optional AI assistant and OCR](docs/phases/PHASE-22-AI.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
 | [23 Infrastructure and observability](docs/phases/PHASE-23-DEVOPS.md) | NOT_STARTED | 0/6 | Not run | 00 |
 | [24 Production hardening](docs/phases/PHASE-24-HARDENING.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04, 05 |
 
@@ -45,4 +44,4 @@ Phase files are canonical; update this derived index after each work session. St
 None for Phase 01. External mail delivery, production access and real data remain outside the verified scope.
 
 ## Handover
-Completed 2 of 6 MVP phases and 2 of 25 listed phases. See [Phase 01](docs/phases/PHASE-01-AUTHENTICATION.md) and [test output](docs/phases/PHASE-01-results.txt). The isolated local CI run exited 0. The existing local stack still needs a rebuild and migration before using the new screens. Follow [owner setup](README.md#first-owner-and-upgrades). Registration defaults off. Phase 02 is eligible and remains unstarted.
+Completed 2 of 6 MVP phases and 2 of 24 listed phases. See [Phase 01](docs/phases/PHASE-01-AUTHENTICATION.md) and [test output](docs/phases/PHASE-01-results.txt). The isolated local CI run exited 0. The existing local stack still needs a rebuild and migration before using the new screens. Follow [owner setup](README.md#first-owner-and-upgrades). Registration defaults off. Phase 02 is eligible and remains unstarted.

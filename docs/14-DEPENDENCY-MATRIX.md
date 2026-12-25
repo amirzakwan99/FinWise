@@ -25,6 +25,5 @@ Numeric order is suggested, not a mandatory chain. Prerequisites below are the o
 | 19 Household finance | 00, 01, 02, 03, 04 | No future dependency; capability-gated only |
 | 20 Installable PWA enhancement | 00, 01, 02 | No future dependency; capability-gated only |
 | 21 Versioned API and integrations | 00, 01, 02, 03, 04 | No future dependency; capability-gated only |
-| 22 Optional AI assistant and OCR | 00, 01, 02, 03, 04 | No future dependency; capability-gated only |
 | 23 Infrastructure and observability | 00 | No future dependency; capability-gated only |
 | 24 Production hardening | 00, 01, 02, 03, 04, 05 | No future dependency; capability-gated only |

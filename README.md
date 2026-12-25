@@ -1,7 +1,7 @@
 # FinWise
 Phase 01 adds private sign-in, a personal workspace, English and Malay preferences, and account security. Use synthetic data only. Financial features are outside this phase.
 
-Self-hosted personal finance manager: Laravel + React, PostgreSQL, Redis, mobile-first PWA, MYR default. MVP phases 00–05. 25 phases, optional enhancements independently selectable after their listed prerequisites.
+Self-hosted personal finance manager: Laravel + React, PostgreSQL, Redis, mobile-first PWA, MYR default. MVP phases 00–05. The roadmap has 24 phases. Optional enhancements can be selected independently once their prerequisites are met.
 
 ## Local start
 Use Linux or Windows with Docker Desktop in Linux container mode and WSL2 integration. Clone inside the WSL home directory for speed. Run these commands from the directory containing `artisan` in Bash with OpenSSL, curl and Docker Compose v2 or later. Docker supplies PHP, Composer and Node. Git Bash also works with Docker Desktop.

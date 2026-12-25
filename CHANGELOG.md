@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased — 2026-12-25 · Roadmap
+
+- Removed Phase 22 (AI assistant and receipt OCR) from the implementation plan. The remaining 24 phases retain their original IDs. No runtime changes were needed.
+
 ## Unreleased — 2026-12-25 · Phase 01
 
 - P01-T01–T03 introduced Fortify 1.45.0, Argon2id, signed email verification, password reset, TOTP, single-use recovery codes and owner-scoped personal workspaces. The additive PostgreSQL migration creates users, workspaces, memberships, preferences, encrypted sessions, reset tokens and security events. No household or financial tables.
