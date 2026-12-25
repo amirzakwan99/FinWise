@@ -1,0 +1,15 @@
+.git
+.env*
+*.md
+docs
+node_modules
+vendor
+public/build
+public/hot
+storage/**
+!storage/**/.gitignore
+bootstrap/cache/*.php
+playwright-report
+test-results
+.github
+auth.json

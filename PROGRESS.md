@@ -2,11 +2,11 @@
 
 ```yaml
 project: FinWise
-overall_status: NOT_STARTED
+overall_status: IN_PROGRESS
 current_phase: null
-next_recommended_phase: "00"
-last_updated: null
-completed_phases: []
+next_recommended_phase: "01"
+last_updated: 2026-12-25T14:48:26Z
+completed_phases: ["00"]
 blocked_phases: []
 current_release: null
 ```
@@ -15,7 +15,7 @@ Phase files are canonical; update this derived index after each work session. St
 
 | Phase | Status | Tasks | Tests | Prerequisites |
 |---|---|---|---|---|
-| [00 Project foundation](docs/phases/PHASE-00-FOUNDATION.md) | NOT_STARTED | 0/6 | Not run | None |
+| [00 Project foundation](docs/phases/PHASE-00-FOUNDATION.md) | COMPLETED | 6/6 | 4 backend, 2 frontend, 8 browser and all gates passed | None |
 | [01 Authentication and workspaces](docs/phases/PHASE-01-AUTHENTICATION.md) | NOT_STARTED | 0/6 | Not run | 00 |
 | [02 Responsive design system](docs/phases/PHASE-02-DESIGN-SYSTEM.md) | NOT_STARTED | 0/6 | Not run | 00, 01 |
 | [03 Accounts and categories](docs/phases/PHASE-03-ACCOUNTS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02 |
@@ -42,7 +42,7 @@ Phase files are canonical; update this derived index after each work session. St
 | [24 Production hardening](docs/phases/PHASE-24-HARDENING.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04, 05 |
 
 ## Current blockers
-None known; no implementation yet.
+None for Phase 00. All five acceptance checks passed locally. No production deployment or real data authorized.
 
 ## Handover
-Start Phase 00; verify actual runtime and dependency compatibility. No code or tests have been executed.
+Completed 1 of 6 MVP phases and 1 of 25 listed phases. See [Phase 00](docs/phases/PHASE-00-FOUNDATION.md) for commands, dependency and image versions, results and resolved failures. The clean-checkout CI script exited 0 on Docker Desktop. Phase 01 remains unstarted and requires a separate request.

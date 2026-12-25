@@ -1,0 +1,39 @@
+2026-12-25 UTC | Docker Desktop 29.10.1 | Compose 5.8.1 | Git Bash
+bash docker/check.sh | exit 0 | selected output with ANSI codes removed
+
+2:46PM INF no leaks found
+./composer.json is valid
+No security vulnerability advisories found.
+PASS   .......................................................... 18 files
+[OK] No errors
+found 0 vulnerabilities
+All matched files use Prettier code style!
+Test Files  2 passed (2)
+Tests  2 passed (2)
+Creating migration table ....................................... 9.78ms DONE
+INFO  Nothing to migrate.
+Container finwisecheck8093941-web-1 Healthy
+Showing [3] routes
+Tests:    4 passed (29 assertions)
+8 passed (6.4s)
+{"ready":true}
+health returned 503 with db stopped
+ready returned 503 with db stopped
+{"ready":true}
+health returned 503 with redis stopped
+ready returned 503 with redis stopped
+Container finwisecheck8093941-web-1 Healthy
+Tests:    4 passed (29 assertions)
+INFO  Nothing to migrate.
+Tests:    4 passed (29 assertions)
+c59b343e3367   finwisecheck8093941-app-1         0.00%     30.46MiB / 384MiB   7.93%     9.52kB / 6.15kB   0B / 0B          3
+4b4a17de8035   finwisecheck8093941-db-1          0.03%     22.5MiB / 768MiB    2.93%     17.3kB / 15.1kB   0B / 442kB       9
+f2b2dbc23db1   finwisecheck8093941-redis-1       0.20%     6.008MiB / 128MiB   4.69%     31.8kB / 11.9kB   16.4kB / 4.1kB   6
+ce611dc80c3d   finwisecheck8093941-scheduler-1   0.07%     30.36MiB / 128MiB   23.72%    2.59kB / 935B     0B / 0B          1
+55574a9e0768   finwisecheck8093941-web-1         0.00%     10.4MiB / 64MiB     16.25%    1.47kB / 1.04kB   246kB / 8.19kB   13
+2dc2490d1bfe   finwisecheck8093941-worker-1      0.00%     31.09MiB / 256MiB   12.14%    6.03kB / 21kB     0B / 0B          1
+sha256:5fcdf9b061ed55fa3b4da3acb2232e7465e234189f6cc58b045bb2333f157918
+│ /tmp/image.tar (alpine 3.25.1)     │     alpine      │        0        │
+│ srv/vendor/composer/installed.json │ composer-vendor │        0        │
+sha256:c46c8a6b473e3d72df800f5a54254c27c4d5b1f1900c236d825132f7da89efd0
+│ /tmp/image.tar (alpine 3.24.4) │ alpine │        0        │
