@@ -1,0 +1,49 @@
+2026-12-25T15:56:57Z Docker Desktop isolated bash docker/check.sh exit 0
+3:53PM INF no leaks found
+docker.io/library/php:8.5-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c
+docker.io/library/composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
+docker.io/library/php:8.5-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c
+docker.io/library/composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
+docker.io/library/node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
+docker.io/library/node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
+./composer.json is valid
+No security vulnerability advisories found.
+PASS   .......................................................... 51 files
+[OK] No errors
+found 0 vulnerabilities
+> prettier --check resources/js resources/css e2e *.ts *.js
+All matched files use Prettier code style!
+Test Files  4 passed (4)
+Tests  5 passed (5)
+2026_12_25_000001_create_identity_tables ...................... 30.14ms DONE
+2026_12_25_000002_create_catalog .............................. 13.92ms DONE
+2026_12_25_000003_create_ledger ............................... 17.89ms DONE
+2026_12_25_000003_create_ledger ............................... 12.93ms DONE
+2026_12_25_000002_create_catalog ............................... 6.13ms DONE
+2026_12_25_000001_create_identity_tables ...................... 10.32ms DONE
+2026_12_25_000001_create_identity_tables ...................... 27.80ms DONE
+2026_12_25_000002_create_catalog .............................. 12.03ms DONE
+2026_12_25_000003_create_ledger ............................... 19.18ms DONE
+Production registration and development routes absent
+Tests:    21 passed (258 assertions)
+{"ready":true}health returned 503 with db stopped
+ready returned 503 with db stopped
+{"ready":true}health returned 503 with redis stopped
+ready returned 503 with redis stopped
+Redis and private storage survived recreation
+Tests:    21 passed (258 assertions)
+Tests:    21 passed (258 assertions)
+Concurrent retry and deferred commit checks passed
+12 passed (29.1s)
+f83e2a3bd7cc   finwisecheck151032787-app-1         0.00%     45.1MiB / 384MiB    11.75%    745kB / 950kB     0B / 102kB      3
+c526dc2386d5   finwisecheck151032787-db-1          0.02%     26.3MiB / 768MiB    3.42%     2.13MB / 1.66MB   0B / 1.02MB     9
+87ef03aa7f02   finwisecheck151032787-redis-1       0.14%     5.797MiB / 128MiB   4.53%     122kB / 48.7kB    69.6kB / 41kB   6
+4e141e4036d4   finwisecheck151032787-scheduler-1   0.07%     31.54MiB / 128MiB   24.64%    2.88kB / 935B     0B / 0B         1
+6f5916ffbdd1   finwisecheck151032787-web-1         0.00%     11.1MiB / 64MiB     17.35%    375kB / 209kB     0B / 8.19kB     13
+41346cb4f6fd   finwisecheck151032787-worker-1      0.00%     31.93MiB / 256MiB   12.47%    13.8kB / 77.8kB   0B / 0B         1
+sha256:9c4bed57f301fc0aa08bb4b22a042c2e9c4524d88e885859a4734b506a6c71f0
+2026-12-25T15:56:41Z	INFO	[composer-vendor] Detecting vulnerabilities...
+│ /tmp/image.tar (alpine 3.25.1)     │     alpine      │        0        │
+│ srv/vendor/composer/installed.json │ composer-vendor │        0        │
+sha256:07281b9365b801e1a66b78507d5dea9c5cd04057b7da840dce9dd9f8017ac181
+│ /tmp/image.tar (alpine 3.24.4) │ alpine │        0        │

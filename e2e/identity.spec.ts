@@ -27,7 +27,7 @@ test("private workspace, CSRF, revocation and logout", async ({
     await target.getByLabel("FinWise password").fill(password);
     await target.getByRole("button", { name: "Sign in" }).click();
     await expect(
-      target.getByRole("heading", { name: "Browser Owner" }),
+      target.getByRole("heading", { name: "Overview" }),
     ).toBeVisible();
   };
   try {
@@ -44,6 +44,65 @@ test("private workspace, CSRF, revocation and logout", async ({
     await login(page);
     await checkWidth(page);
     await page.setViewportSize({ width: 320, height: 720 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const more = page.getByRole("button", { name: "More", exact: true });
+    await more.focus();
+    await page.keyboard.press("Enter");
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel("Appearance").selectOption("dark");
+    await dialog.getByText("Hide amounts").click();
+    await page.keyboard.press("Escape");
+    await expect(more).toBeFocused();
+    await page.reload();
+    await expect(page.locator(".canvas")).toHaveAttribute("data-mode", "dark");
+    await more.click();
+    await expect(dialog.getByText("Hide amounts")).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await dialog.getByText("Close").click();
+    for (const item of await page
+      .locator("nav > a:visible, nav > button:visible")
+      .all())
+      expect((await item.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+    await page.getByRole("button", { name: "Quick actions" }).click();
+    await dialog.getByText("Edit profile").click();
+    await expect(page).toHaveURL(/#profile/);
+    await page.goto("/accounts");
+    await page.getByLabel("Name", { exact: true }).fill("Demo cash");
+    await page.getByLabel("Type").selectOption("cash");
+    await page.getByRole("button", { name: "Create" }).click();
+    await expect(page.getByRole("article")).toContainText("Demo cash");
+    await expect(page.getByRole("article")).toContainText("••••");
+    await more.click();
+    await dialog.getByText("Hide amounts").click();
+    await dialog.getByText("Close").click();
+    await expect(page.getByRole("article")).toContainText("0.00");
+    await checkWidth(page);
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.getByRole("button", { name: "Quick actions" }).click();
+    await dialog.getByRole("link", { name: "Add" }).click();
+    await page.getByLabel("Amount · MYR").fill("12.34");
+    await page.getByRole("button", { name: "Post", exact: true }).click();
+    await expect(page.locator("a.entry").first()).toContainText("12.34");
+    await checkWidth(page);
+    await page.goto("/dashboard");
+    await expect(page.locator(".metrics")).toContainText("12.34");
+    await expect(page.locator(".metrics")).toContainText("No income");
+    await expect(page.getByRole("table")).toHaveCount(2);
+    await page.getByRole("button", { name: "Hide", exact: true }).click();
+    await expect(
+      page.getByRole("button", { name: "Show", exact: true }),
+    ).toBeVisible();
+    await checkWidth(page);
+    await page.locator("a.entry").first().click();
+    page.once("dialog", (dialog) => dialog.accept());
+    await page.getByRole("button", { name: "Reverse", exact: true }).click();
+    await expect(
+      page.getByRole("link", { name: "Replace", exact: true }),
+    ).toBeVisible();
+    await page.setViewportSize({ width: 320, height: 720 });
+    await page.goto("/workspace");
     await page.getByLabel("Workspace name").fill("My private space");
     await page.getByLabel("Time zone").selectOption("Asia/Kuching");
     await page.getByRole("button", { name: "Save changes" }).click();

@@ -1,0 +1,144 @@
+Seeded 100000 entries
+Reader b p95 52 ms, PHP peak 25165824 bytes
+Reader a p95 53 ms, PHP peak 25165824 bytes
+Sort  (cost=10860.41..10861.32 rows=365 width=386) (actual time=50.163..54.939 rows=3.00 loops=1)
+  Sort Key: aggregated.currency, aggregated.month, (abs(aggregated.expense)) DESC, aggregated.category
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=2970
+  ->  Subquery Scan on aggregated  (cost=10482.95..10844.87 rows=365 width=386) (actual time=50.150..54.931 rows=3.00 loops=1)
+        Buffers: shared hit=2970
+        ->  MixedAggregate  (cost=10482.95..10801.98 rows=365 width=290) (actual time=50.142..54.920 rows=3.00 loops=1)
+              Hash Key: j.currency, c.name
+              Group Key: j.currency, (to_char((j.effective_date)::timestamp with time zone, 'YYYY-MM'::text))
+              Group Key: j.currency
+              Filter: ((GROUPING(c.name) = 1) OR (c.name IS NOT NULL))
+              Batches: 1  Memory Usage: 32kB
+              Rows Removed by Filter: 1
+              Buffers: shared hit=2970
+              ->  Gather Merge  (cost=10482.95..10727.53 rows=2146 width=266) (actual time=44.490..50.922 rows=8700.00 loops=1)
+                    Workers Planned: 1
+                    Workers Launched: 1
+                    Buffers: shared hit=2970
+                    ->  Sort  (cost=9482.94..9486.09 rows=1262 width=266) (actual time=41.403..41.661 rows=4350.00 loops=2)
+                          Sort Key: j.currency, (to_char((j.effective_date)::timestamp with time zone, 'YYYY-MM'::text))
+                          Sort Method: quicksort  Memory: 467kB
+                          Buffers: shared hit=2970
+                          Worker 0:  Sort Method: quicksort  Memory: 263kB
+                          ->  Hash Left Join  (cost=4928.91..9417.93 rows=1262 width=266) (actual time=1.450..39.183 rows=4350.00 loops=2)
+                                Hash Cond: (a.category_id = c.id)
+                                Join Filter: (a.nature = 'expense'::text)
+                                Buffers: shared hit=2962
+                                ->  Hash Join  (cost=4927.54..9406.79 rows=1262 width=92) (actual time=1.351..35.324 rows=4350.00 loops=2)
+                                      Hash Cond: ((j.workspace_id = a.workspace_id) AND (l.ledger_id = a.id))
+                                      Buffers: shared hit=2960
+                                      ->  Parallel Hash Join  (cost=4926.44..9388.56 rows=2524 width=92) (actual time=1.307..34.097 rows=4350.00 loops=2)
+                                            Hash Cond: ((l.workspace_id = j.workspace_id) AND (l.entry_id = j.id))
+                                            Buffers: shared hit=2958
+                                            ->  Parallel Seq Scan on journal_lines l  (cost=0.00..3844.47 rows=117647 width=56) (actual time=0.008..17.530 rows=100000.00 loops=2)
+                                                  Buffers: shared hit=2668
+                                            ->  Parallel Hash  (cost=4888.58..4888.58 rows=2524 width=68) (actual time=0.900..0.901 rows=2175.00 loops=2)
+                                                  Buckets: 8192  Batches: 1  Memory Usage: 448kB
+                                                  Buffers: shared hit=290
+                                                  ->  Parallel Bitmap Heap Scan on journal_entries j  (cost=267.13..4888.58 rows=2524 width=68) (actual time=0.350..0.959 rows=4350.00 loops=1)
+                                                        Recheck Cond: ((workspace_id = 'fixture'::uuid) AND (effective_date >= '2024-02-01'::date) AND (effective_date <= '2024-02-29'::date) AND (status = 'posted'::text))
+                                                        Heap Blocks: exact=234
+                                                        Buffers: shared hit=290
+                                                        ->  Bitmap Index Scan on journal_period  (cost=0.00..266.06 rows=4291 width=0) (actual time=0.311..0.311 rows=4350.00 loops=1)
+                                                              Index Cond: ((workspace_id = 'fixture'::uuid) AND (effective_date >= '2024-02-01'::date) AND (effective_date <= '2024-02-29'::date))
+                                                              Index Searches: 1
+                                                              Buffers: shared hit=56
+                                      ->  Hash  (cost=1.04..1.04 rows=4 width=80) (actual time=0.030..0.030 rows=4.00 loops=2)
+                                            Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                            Buffers: shared hit=2
+                                            ->  Seq Scan on ledger_accounts a  (cost=0.00..1.04 rows=4 width=80) (actual time=0.020..0.021 rows=4.00 loops=2)
+                                                  Buffers: shared hit=2
+                                ->  Hash  (cost=1.36..1.36 rows=1 width=210) (actual time=0.021..0.022 rows=4.00 loops=2)
+                                      Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                      Buffers: shared hit=2
+                                      ->  Seq Scan on categories c  (cost=0.00..1.36 rows=1 width=210) (actual time=0.015..0.016 rows=4.00 loops=2)
+                                            Filter: (workspace_id = 'fixture'::uuid)
+                                            Rows Removed by Filter: 4
+                                            Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=13
+Planning Time: 0.826 ms
+Execution Time: 55.030 ms
+Limit  (cost=9954.02..9962.08 rows=1 width=350) (actual time=28.295..28.301 rows=1.00 loops=1)
+  Buffers: shared hit=2339
+  ->  Nested Loop Left Join  (cost=9954.02..9962.08 rows=1 width=350) (actual time=28.294..28.299 rows=1.00 loops=1)
+        Join Filter: (accounts.id = a.account_id)
+        Buffers: shared hit=2339
+        ->  Index Scan using accounts_position on accounts  (cost=0.14..8.15 rows=1 width=318) (actual time=0.008..0.010 rows=1.00 loops=1)
+              Index Cond: (workspace_id = 'fixture'::uuid)
+              Index Searches: 1
+              Buffers: shared hit=2
+        ->  HashAggregate  (cost=9953.88..9953.89 rows=1 width=48) (actual time=28.277..28.280 rows=1.00 loops=1)
+              Group Key: a.account_id
+              Batches: 1  Memory Usage: 32kB
+              Buffers: shared hit=2337
+              ->  Hash Join  (cost=6575.31..9942.92 rows=2192 width=24) (actual time=7.673..26.905 rows=8950.00 loops=1)
+                    Hash Cond: (l.entry_id = j.id)
+                    Buffers: shared hit=2337
+                    ->  Nested Loop  (cost=1329.16..4631.05 rows=25035 width=56) (actual time=3.884..15.648 rows=50000.00 loops=1)
+                          Buffers: shared hit=1888
+                          ->  Index Scan using ledger_accounts_workspace_id_account_id_category_id_nature__key on ledger_accounts a  (cost=0.13..8.15 rows=1 width=48) (actual time=0.005..0.009 rows=1.00 loops=1)
+                                Index Cond: ((workspace_id = 'fixture'::uuid) AND (account_id IS NOT NULL))
+                                Index Searches: 1
+                                Buffers: shared hit=2
+                          ->  Bitmap Heap Scan on journal_lines l  (cost=1329.03..4372.55 rows=25035 width=56) (actual time=3.874..9.551 rows=50000.00 loops=1)
+                                Recheck Cond: ((workspace_id = 'fixture'::uuid) AND (ledger_id = a.id))
+                                Heap Blocks: exact=1334
+                                Buffers: shared hit=1886
+                                ->  Bitmap Index Scan on lines_account  (cost=0.00..1322.77 rows=25035 width=0) (actual time=3.713..3.713 rows=50000.00 loops=1)
+                                      Index Cond: ((workspace_id = 'fixture'::uuid) AND (ledger_id = a.id))
+                                      Index Searches: 1
+                                      Buffers: shared hit=552
+                    ->  Hash  (cost=5136.68..5136.68 rows=8758 width=32) (actual time=3.776..3.778 rows=8950.00 loops=1)
+                          Buckets: 16384  Batches: 1  Memory Usage: 688kB
+                          Buffers: shared hit=449
+                          ->  Bitmap Heap Scan on journal_entries j  (cost=522.19..5136.68 rows=8758 width=32) (actual time=0.590..2.215 rows=8950.00 loops=1)
+                                Recheck Cond: ((workspace_id = 'fixture'::uuid) AND (effective_date <= '2024-02-29'::date) AND (status = 'posted'::text))
+                                Heap Blocks: exact=334
+                                Buffers: shared hit=449
+                                ->  Bitmap Index Scan on journal_period  (cost=0.00..520.00 rows=8758 width=0) (actual time=0.553..0.553 rows=8950.00 loops=1)
+                                      Index Cond: ((workspace_id = 'fixture'::uuid) AND (effective_date <= '2024-02-29'::date))
+                                      Index Searches: 1
+                                      Buffers: shared hit=115
+Planning:
+  Buffers: shared hit=13
+Planning Time: 0.984 ms
+Execution Time: 28.406 ms
+Limit  (cost=0.83..112.54 rows=6 width=498) (actual time=0.191..0.458 rows=6.00 loops=1)
+  Buffers: shared hit=138
+  ->  Nested Loop  (cost=0.83..79891.96 rows=4291 width=498) (actual time=0.190..0.455 rows=6.00 loops=1)
+        Buffers: shared hit=138
+        ->  Index Scan using journal_period on journal_entries j  (cost=0.42..5484.34 rows=4291 width=80) (actual time=0.021..0.029 rows=6.00 loops=1)
+              Index Cond: ((workspace_id = 'fixture'::uuid) AND (effective_date >= '2024-02-01'::date) AND (effective_date <= '2024-02-29'::date))
+              Index Searches: 1
+              Buffers: shared hit=9
+        ->  Index Scan using transactions_pkey on transactions t  (cost=0.42..2.81 rows=1 width=402) (actual time=0.027..0.036 rows=1.00 loops=6)
+              Index Cond: (entry_id = j.id)
+              Index Searches: 27
+              Buffers: shared hit=93
+        SubPlan 1
+          ->  Aggregate  (cost=8.45..8.46 rows=1 width=32) (actual time=0.028..0.028 rows=1.00 loops=6)
+                Buffers: shared hit=24
+                ->  Index Scan using lines_entry on journal_lines l  (cost=0.42..8.44 rows=1 width=8) (actual time=0.026..0.026 rows=1.00 loops=6)
+                      Index Cond: ((workspace_id = j.workspace_id) AND (entry_id = j.id))
+                      Filter: (signed_minor > 0)
+                      Rows Removed by Filter: 1
+                      Index Searches: 6
+                      Buffers: shared hit=24
+        SubPlan 2
+          ->  Index Scan using journal_entries_workspace_id_reversal_of_key on journal_entries r  (cost=0.29..6.06 rows=1 width=16) (actual time=0.003..0.003 rows=0.00 loops=6)
+                Index Cond: ((workspace_id = j.workspace_id) AND (reversal_of = j.id))
+                Index Searches: 6
+                Buffers: shared hit=12
+Planning:
+  Buffers: shared hit=18
+Planning Time: 1.098 ms
+Execution Time: 0.870 ms
+Seq Scan on currencies  (cost=0.00..27.70 rows=1770 width=18) (actual time=0.010..0.011 rows=6.00 loops=1)
+  Buffers: shared hit=1
+Planning Time: 0.037 ms
+Execution Time: 0.022 ms

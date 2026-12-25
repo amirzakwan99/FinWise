@@ -247,3 +247,285 @@ header a {
 header .action {
   margin: 0;
 }
+.private-shell {
+  --panel: light-dark(white, #103137);
+  --radius: 1rem;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+.private-shell nav > a[href="/accounts"],
+.private-shell nav > a[href="/workspace"] {
+  display: none;
+}
+@media (min-width: 900px) {
+  .private-shell nav > a[href="/accounts"],
+  .private-shell nav > a[href="/workspace"] {
+    display: flex;
+  }
+}
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.entry bdi {
+  font-weight: bold;
+  color: var(--accent);
+}
+.entry:hover strong {
+  text-decoration: underline;
+}
+.overview .search .dates {
+  flex: 1;
+  min-width: min(100%, 19rem);
+}
+.overview .search .dates label {
+  min-width: 0;
+}
+.overview .sheet {
+  margin-bottom: 0;
+}
+.metrics,
+.panels {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+.panels {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.metrics .sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.metrics .sheet:nth-child(3) {
+  color: var(--paper);
+  background: var(--ink);
+}
+.metrics strong {
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  letter-spacing: -0.04em;
+}
+.plot,
+.scroll-table {
+  max-height: 22rem;
+  overflow: auto;
+  margin-top: 1rem;
+}
+.plot {
+  display: grid;
+  gap: 1rem;
+}
+.series {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  align-items: center;
+  font-size: 0.85rem;
+  gap: 0.6rem;
+}
+.series i {
+  display: block;
+  border-radius: 0.4rem;
+  background: var(--accent);
+  height: 0.65rem;
+}
+.series i[data-kind="expense"] {
+  background: light-dark(#ad4d27, #ffa47e);
+}
+.scroll-table table {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.scroll-table caption {
+  text-align: left;
+  padding: 0.65rem 0;
+}
+.book {
+  max-width: 68rem;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.tabs,
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.65rem;
+  margin: 1rem 0;
+}
+.tabs :is(a, button) {
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.7rem;
+  color: var(--accent);
+  font-weight: bold;
+  border-radius: 0.6rem;
+}
+.tabs [aria-current],
+.tabs :is(a, button):hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sheet {
+  background: var(--panel);
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  min-width: 0;
+}
+.sheet .tabs {
+  margin: 1rem 0 0;
+}
+.search label {
+  flex: 1;
+  min-width: 9rem;
+}
+.columns {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+.columns > * {
+  min-width: 0;
+}
+@media (min-width: 740px) {
+  .columns {
+    grid-template-columns: minmax(16rem, 2fr) minmax(0, 3fr);
+  }
+}
+@media (max-width: 550px) {
+  .private-shell nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .private-shell {
+    padding-bottom: calc(9rem + env(safe-area-inset-bottom));
+  }
+}
+.private-shell header {
+  grid-column: 1/-1;
+}
+.private-shell main {
+  display: block;
+  min-width: 0;
+  margin: 0 auto;
+}
+.private-shell .settings section {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.private-shell nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  display: flex;
+  padding: 0.5rem 0.5rem calc(0.5rem + env(safe-area-inset-bottom));
+  gap: 0.35rem;
+}
+.private-shell nav :is(button, a),
+dialog :is(a, button, select) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 46px;
+  flex: 1;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 0.7rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.private-shell
+  nav
+  :is([aria-current], [aria-pressed="true"], a:hover, button:hover) {
+  background: var(--accent);
+  color: var(--paper);
+}
+.private-shell dialog {
+  margin: auto;
+  background: var(--panel);
+  color: var(--ink);
+  border-radius: var(--radius);
+  width: min(92%, 24rem);
+  padding: 1.5rem;
+}
+dialog::backdrop {
+  background: #001e28a8;
+}
+dialog h2 {
+  font: 1.7rem Georgia;
+  margin-bottom: 1rem;
+}
+dialog :is(button, select) {
+  margin-top: 0.6rem;
+  width: 100%;
+  border: 1px solid var(--line);
+}
+.scroll-table {
+  overflow: auto;
+}
+.scroll-table table {
+  width: 100%;
+  text-align: start;
+}
+.scroll-table :is(th, td) {
+  padding: 0.65rem;
+  border-bottom: 1px solid var(--line);
+}
+.dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1rem;
+}
+.dates input {
+  min-width: 0;
+}
+bdi {
+  font-variant-numeric: tabular-nums;
+}
+.private-shell :focus {
+  scroll-margin-block: 7rem;
+}
+@media (min-width: 900px) {
+  .private-shell {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    column-gap: 4vw;
+    padding-bottom: 1rem;
+  }
+  .private-shell nav {
+    position: sticky;
+    top: 2rem;
+    align-self: start;
+    flex-direction: column;
+    margin-top: 3rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .private-shell nav :is(a, button) {
+    justify-content: flex-start;
+    padding-inline: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .private-shell nav :is(a, button) {
+    transition: background-color 0.16s;
+  }
+}

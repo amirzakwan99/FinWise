@@ -4,9 +4,9 @@
 project: FinWise
 overall_status: IN_PROGRESS
 current_phase: null
-next_recommended_phase: "02"
-last_updated: 2026-12-25T15:21:29Z
-completed_phases: ["00", "01"]
+next_recommended_phase: "06"
+last_updated: 2026-12-25T16:03:28Z
+completed_phases: ["00", "01", "02", "03", "04", "05"]
 blocked_phases: []
 current_release: null
 ```
@@ -17,10 +17,10 @@ Phase files are canonical; update this derived index after each work session. St
 |---|---|---|---|---|
 | [00 Project foundation](docs/phases/PHASE-00-FOUNDATION.md) | COMPLETED | 6/6 | 4 backend, 2 frontend, 8 browser and all gates passed | None |
 | [01 Authentication and workspaces](docs/phases/PHASE-01-AUTHENTICATION.md) | COMPLETED | 6/6 | 16 backend, 4 frontend, 12 browser and all local gates passed | 00 |
-| [02 Responsive design system](docs/phases/PHASE-02-DESIGN-SYSTEM.md) | NOT_STARTED | 0/6 | Not run | 00, 01 |
-| [03 Accounts and categories](docs/phases/PHASE-03-ACCOUNTS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02 |
-| [04 Financial ledger and transactions](docs/phases/PHASE-04-TRANSACTIONS.md) | NOT_STARTED | 0/7 | Not run | 00, 01, 02, 03 |
-| [05 Financial dashboard](docs/phases/PHASE-05-DASHBOARD.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
+| [02 Responsive design system](docs/phases/PHASE-02-DESIGN-SYSTEM.md) | COMPLETED | 6/6 | 16 backend, 5 frontend, 12 browser | 00, 01 |
+| [03 Accounts and categories](docs/phases/PHASE-03-ACCOUNTS.md) | COMPLETED | 6/6 | 17 backend, 5 frontend, 12 browser | 00, 01, 02 |
+| [04 Financial ledger and transactions](docs/phases/PHASE-04-TRANSACTIONS.md) | COMPLETED | 7/7 | 21 backend, 5 frontend, 12 browser plus concurrency and commit tests | 00, 01, 02, 03 |
+| [05 Financial dashboard](docs/phases/PHASE-05-DASHBOARD.md) | COMPLETED | 6/6 | 22 backend (318 assertions), 5 frontend, 12 browser plus concurrency and commit tests | 00, 01, 02, 03, 04 |
 | [06 Monthly budgets](docs/phases/PHASE-06-BUDGETS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
 | [07 Recurring transactions](docs/phases/PHASE-07-RECURRING.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
 | [08 Financial commitments](docs/phases/PHASE-08-COMMITMENTS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
@@ -41,7 +41,7 @@ Phase files are canonical; update this derived index after each work session. St
 | [24 Production hardening](docs/phases/PHASE-24-HARDENING.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04, 05 |
 
 ## Current blockers
-None for Phase 01. External mail delivery, production access and real data remain outside the verified scope.
+None for Phase 05. Production and real data remain outside the verified scope.
 
 ## Handover
-Completed 2 of 6 MVP phases and 2 of 24 listed phases. See [Phase 01](docs/phases/PHASE-01-AUTHENTICATION.md) and [test output](docs/phases/PHASE-01-results.txt). The isolated local CI run exited 0. The existing local stack still needs a rebuild and migration before using the new screens. Follow [owner setup](README.md#first-owner-and-upgrades). Registration defaults off. Phase 02 is eligible and remains unstarted.
+Completed 6 of 6 MVP phases and 6 of 24 listed phases. See [Phase 05](docs/phases/PHASE-05-DASHBOARD.md) and [results](docs/phases/PHASE-05-results.txt). See Domain/Dashboard/Overview, DashboardController, dashboard.tsx, LedgerTest and e2e/identity.spec.ts. README covers formulas. See docs/08 for the pending operator checklist and docs/15 for the isolated 100,000-entry benchmark. Rebuild and migrate locally per README. Phase 06 is eligible.

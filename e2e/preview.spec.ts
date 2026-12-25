@@ -22,5 +22,8 @@ for (const width of [320, 390, 768, 1440]) {
         ).toBeLessThanOrEqual(width);
       }
     }
+    await page.reload();
+    await expect(page.locator(".canvas")).toHaveAttribute("lang", "ms");
+    await expect(page.locator(".canvas")).toHaveAttribute("data-mode", "dark");
   });
 }

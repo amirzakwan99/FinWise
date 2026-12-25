@@ -1,0 +1,42 @@
+2026-12-25T15:43:37Z Docker Desktop isolated bash docker/check.sh exit 0
+3:40PM INF no leaks found
+docker.io/library/composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
+docker.io/library/php:8.5-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c
+docker.io/library/composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e
+docker.io/library/php:8.5-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c
+docker.io/library/node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
+docker.io/library/node:26-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214
+./composer.json is valid
+No security vulnerability advisories found.
+PASS   .......................................................... 36 files
+[OK] No errors
+found 0 vulnerabilities
+> prettier --check resources/js resources/css e2e *.ts *.js
+All matched files use Prettier code style!
+Test Files  4 passed (4)
+Tests  5 passed (5)
+2026_12_25_000001_create_identity_tables ...................... 26.63ms DONE
+2026_12_25_000001_create_identity_tables ...................... 12.09ms DONE
+2026_12_25_000001_create_identity_tables ...................... 26.71ms DONE
+Production registration and development routes absent
+Tests:    16 passed (157 assertions)
+{"ready":true}health returned 503 with db stopped
+ready returned 503 with db stopped
+{"ready":true}health returned 503 with redis stopped
+ready returned 503 with redis stopped
+Redis and private storage survived recreation
+Tests:    16 passed (157 assertions)
+Tests:    16 passed (157 assertions)
+12 passed (22.7s)
+fc617ff17acd   finwisecheck132472364-app-1         0.00%     44.95MiB / 384MiB   11.71%    520kB / 683kB     65.5kB / 115kB    3
+6817dc2dfdc5   finwisecheck132472364-db-1          0.03%     24.73MiB / 768MiB   3.22%     907kB / 758kB     0B / 864kB        9
+a619004fdaac   finwisecheck132472364-redis-1       0.20%     6.039MiB / 128MiB   4.72%     102kB / 37.6kB    49.2kB / 20.5kB   6
+c65efefab5b1   finwisecheck132472364-scheduler-1   0.06%     31.54MiB / 128MiB   24.64%    2.8kB / 935B      0B / 0B           1
+c738bf50fe67   finwisecheck132472364-web-1         0.00%     11.04MiB / 64MiB    17.24%    299kB / 161kB     0B / 8.19kB       13
+8ca45a57a67e   finwisecheck132472364-worker-1      0.08%     31.86MiB / 256MiB   12.45%    12.4kB / 67.7kB   0B / 0B           1
+sha256:401ef46c6a7dd0d1e4ce264d6b1d4ff4021239ee8596a159b7b84d949d0f1bf9
+2026-12-25T15:43:19Z	INFO	[composer-vendor] Detecting vulnerabilities...
+│ /tmp/image.tar (alpine 3.25.1)     │     alpine      │        0        │
+│ srv/vendor/composer/installed.json │ composer-vendor │        0        │
+sha256:aec43f9c856d639d171fefc904c932b62bfb3c7a9ede5fb9cd25b4d2552cd903
+│ /tmp/image.tar (alpine 3.24.4) │ alpine │        0        │

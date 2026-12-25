@@ -1,12 +1,12 @@
 ---
 phase: "05"
 title: "Financial dashboard"
-status: NOT_STARTED
+status: COMPLETED
 dependencies: ["00", "01", "02", "03", "04"]
 future_dependencies: []
-progress_percentage: 0
-last_updated: null
-completed_at: null
+progress_percentage: 100
+last_updated: 2026-12-25T16:03:28Z
+completed_at: 2026-12-25T16:03:28Z
 ---
 # Phase 05 — Financial dashboard
 
@@ -14,12 +14,12 @@ completed_at: null
 Daily usable MVP. This phase must run against only its completed prerequisites; unrelated earlier optional modules may be absent.
 
 ## Scope and implementation checklist
-- [ ] P05-T01: Create dashboard queries for account balances, income, expenses, cash flow and savings rate by local month
-- [ ] P05-T02: Implement responsive cards, recent transactions, category and monthly charts with accessible table alternatives
-- [ ] P05-T03: Add date range filter, account visibility controls and currency-separated totals
-- [ ] P05-T04: Provide empty and zero-income states; hide optional widgets until capability is available
-- [ ] P05-T05: Optimize queries with indexes and pagination; test against ledger fixtures
-- [ ] P05-T06: Document metric formulas and manual production deploy checklist
+- [x] P05-T01: Create dashboard queries for account balances, income, expenses, cash flow and savings rate by local month
+- [x] P05-T02: Implement responsive cards, recent transactions, category and monthly charts with accessible table alternatives
+- [x] P05-T03: Add date range filter, account visibility controls and currency-separated totals
+- [x] P05-T04: Provide empty and zero-income states; hide optional widgets until capability is available
+- [x] P05-T05: Optimize queries with indexes and pagination; test against ledger fixtures
+- [x] P05-T06: Document metric formulas and manual production deploy checklist
 
 ## Out of scope
 Any functionality assigned to another phase; mandatory future tables, routes, providers or packages. Do not create placeholder financial records or mark unimplemented capabilities available.
@@ -28,10 +28,10 @@ Any functionality assigned to another phase; mandatory future tables, routes, pr
 Follow [architecture](../02-SYSTEM-ARCHITECTURE.md), [database design](../03-DATABASE-DESIGN.md), [financial rules](../09-FINANCIAL-RULES.md), [security](../06-SECURITY-REQUIREMENTS.md), [UI](../05-UI-UX-GUIDELINES.md), [resource limits](../15-RESOURCE-MANAGEMENT.md) and [API standards](../10-API-STANDARDS.md). Add only phase-specific schema and indexes, scoped policies and validated server actions; mobile UI where applicable. Use core services rather than duplicating monetary rules. If optional providers are present, integration must be capability-gated. Document exact implementation choices and migration paths in handover.
 
 ## Acceptance criteria / test cases
-- [ ] P05-A01: Dashboard totals match journal fixture and exclude transfers/opening equity
-- [ ] P05-A02: Mixed currencies never summed without explicit conversion; savings rate undefined when income zero
-- [ ] P05-A03: MVP works with all optional modules disabled; mobile quick add posts transaction
-- [ ] P05-A04: Fresh/upgrade smoke and relevant regression suite pass with future and unrelated optional modules absent or disabled; applicable security and responsive checks pass.
+- [x] P05-A01: Dashboard totals match journal fixture and exclude transfers/opening equity
+- [x] P05-A02: Mixed currencies never summed without explicit conversion; savings rate undefined when income zero
+- [x] P05-A03: MVP works with all optional modules disabled; mobile quick add posts transaction
+- [x] P05-A04: Fresh/upgrade smoke and relevant regression suite pass with future and unrelated optional modules absent or disabled; applicable security and responsive checks pass.
 
 ## Completion gate
 Apply [definition of done](../12-DEFINITION-OF-DONE.md). Progress = verified implementation tasks / 6 × 100, rounded down; COMPLETED additionally requires all acceptance checks and evidence. A 100% task count alone is not completion.
@@ -39,19 +39,22 @@ Apply [definition of done](../12-DEFINITION-OF-DONE.md). Progress = verified imp
 ## Test evidence
 | Date UTC | Check ID / command | Environment | Result / evidence |
 |---|---|---|---|
-| — | — | — | Not run |
+| 2026-12-25 | All P05 tasks and acceptance checks via bash docker/check.sh | Isolated Docker Desktop, PostgreSQL, Redis, Chromium and WebKit | Exit 0, 22 backend (318 assertions), 5 frontend, 12 browser plus concurrency and commit tests [output](PHASE-05-results.txt) |
+
+The full suite covered fresh migrations, rollback, sequential upgrade, dependency audits, formatting, static analysis, production builds, outages, persistence, secret and image scans. LedgerTest verifies the month boundary, query count, totals and zero-income behavior. Chromium and WebKit covered mobile quick add, masking, tables, responsive widths and reversal.
+
+The separate Docker test runner executed tests/dashboard-benchmark.php seed, then a and b concurrently with 100,000 synthetic transactions. Exit 0. Dashboard service p95 was 53 and 52 ms. See [plans](PHASE-05-plans.txt) and [test setup](../15-RESOURCE-MANAGEMENT.md).
 
 ## Known issues / blockers
-None recorded; implementation not started.
+An early fixture check ran before the dashboard component existed. The completed component and full suite passed. Production restore, capacity and HTTPS verification remain pending.
 
 ## Implementation notes and decisions
-None recorded.
+Added the local-month dashboard with date filters, per-currency cash flow, half-even savings rates, accessible charts, paginated balances and recent activity. Reused ledger indexes and the postings view. No schema or dependency changes.
 
 ## Agent handover
-- Last verified state: not started.
-- Changed files: none.
-- Next action: verify prerequisites and start P05-T01.
-- Risks / outstanding tests: all pending.
+See Domain/Dashboard/Overview, DashboardController, dashboard.tsx, LedgerTest and e2e/identity.spec.ts. README covers formulas. See docs/08 for the pending operator checklist and docs/15 for the isolated 100,000-entry benchmark. Rebuild from source using README steps and retain existing keys and volumes. Only synthetic local data tested. Next eligible phase is 06.
 
 ## Completion history
-No entries.
+2026-12-25T15:56:59Z Started Phase 05 after reviewing prerequisites.
+
+2026-12-25T16:03:28Z Verified and completed Phase 05.

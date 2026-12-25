@@ -1,5 +1,21 @@
 # Changelog
 
+## Unreleased · 2026-12-25 · Phase 05
+
+Added the local-month dashboard with date filters, per-currency cash flow, half-even savings rates, accessible charts, paginated balances and recent activity. Reused ledger indexes and the postings view. No schema or dependency changes. Local checks passed with 22 backend (318 assertions), 5 frontend, 12 browser plus concurrency and commit tests.
+
+## Unreleased · 2026-12-25 · Phase 04
+
+Added the immutable single-currency ledger, opening equity, splits, transfers, refunds, reversals and linked replacements, private receipts and activity filters. Migration 000003 creates the postings view and maps existing zero accounts on first use without generating history. Local checks passed with 21 backend, 5 frontend, 12 browser plus concurrency and commit tests.
+
+## Unreleased · 2026-12-25 · Phase 03
+
+Added scoped accounts, category trees, tags, ordering, archived history and searchable mobile cards. Migration 000002 adds six currencies, audit subject IDs and category templates for existing and new workspaces. No ledger dependency. Local checks passed with 17 backend, 5 frontend, 12 browser.
+
+## Unreleased · 2026-12-25 · Phase 02
+
+Added responsive capability navigation, keyboard dialogs, persistent appearance, masking and bilingual exact money, date, form, table and feedback components. Schema and dependencies unchanged. Local checks passed with 16 backend, 5 frontend, 12 browser.
+
 ## Unreleased — 2026-12-25 · Roadmap
 
 - Removed Phase 22 (AI assistant and receipt OCR) from the implementation plan. The remaining 24 phases retain their original IDs. No runtime changes were needed.

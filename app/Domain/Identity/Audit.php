@@ -9,11 +9,11 @@ use Illuminate\Support\Facades\DB;
 
 final class Audit
 {
-    public static function record(User $user, string $action, string $actor = 'user'): void
+    public static function record(User $user, string $action, string $actor = 'user', ?string $subject = null): void
     {
         DB::table('security_events')->insert([
             'workspace_id' => $user->personalWorkspace()->id, 'user_id' => $user->id,
-            'actor' => $actor, 'action' => $action,
+            'subject_id' => $subject, 'actor' => $actor, 'action' => $action,
         ]);
     }
 }

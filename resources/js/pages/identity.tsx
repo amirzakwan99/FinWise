@@ -1,5 +1,5 @@
 import { useState, type ReactNode, type FormEvent } from "react";
-import AppLayout from "../layouts/app-layout";
+import AppLayout, { enabled } from "../layouts/app-layout";
 import { messages } from "../features/identity/messages";
 
 type Screen =
@@ -252,7 +252,10 @@ export default function Identity({
   zones,
 }: Props) {
   const params = new URLSearchParams(location.search);
-  const lang = (locale ?? params.get("lang")) === "ms" ? "ms" : "en";
+  const lang =
+    (locale ?? params.get("lang") ?? localStorage.getItem("language")) === "ms"
+      ? "ms"
+      : "en";
   const t = messages[lang];
   const [email, setEmail] = useState(
     profile?.email ?? params.get("email") ?? "",
@@ -271,13 +274,15 @@ export default function Identity({
   const saved = () => location.assign("/workspace?saved=1");
   if (profile)
     return (
-      <AppLayout actions={logout}>
+      <AppLayout actions={logout} lang={lang} capabilities={enabled}>
         <div lang={lang} className="settings">
           <p className="eyebrow">{t.workspace}</p>
           <h1>{profile.workspace_name}</h1>
           {params.has("saved") && <p role="status">{t.saved}</p>}
           <section>
-            <h2>{t.profile}</h2>
+            <h2 id="profile" tabIndex={-1}>
+              {t.profile}
+            </h2>
             <Send
               t={t}
               action={"/workspace/" + profile.workspace_id}
@@ -339,7 +344,9 @@ export default function Identity({
             </Send>
           </section>
           <section>
-            <h2>{t.change}</h2>
+            <h2 id="security" tabIndex={-1}>
+              {t.change}
+            </h2>
             <Send
               t={t}
               method="PUT"
@@ -395,12 +402,13 @@ export default function Identity({
             ? "/login"
             : screen === "register"
               ? "/email/verify"
-              : "/workspace",
+              : "/dashboard",
       ),
     );
   }
   return (
     <AppLayout
+      lang={lang}
       actions={screen === "verify" ? logout : <a href="/">{t.back}</a>}
     >
       <section className="auth-panel" lang={lang}>

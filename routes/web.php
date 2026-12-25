@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\JournalController;
 use App\Http\Controllers\SecurityController;
 use App\Http\Controllers\WorkspaceController;
 use App\Http\Middleware\ProtectLogin;
@@ -48,6 +51,15 @@ Route::middleware('auth')->group(function () {
     Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->middleware('throttle:6,1')->name('verification.send');
 
     Route::middleware(['verified', ResolveWorkspace::class])->group(function () {
+        Route::get('dashboard', DashboardController::class)->name('dashboard');
+        Route::get('transactions/{entry?}', [JournalController::class, 'index'])->whereUuid('entry');
+        Route::post('transactions', [JournalController::class, 'store'])->middleware('throttle:60,1');
+        Route::get('receipts/{id}', [JournalController::class, 'download'])->whereUuid('id');
+        Route::group(['where' => ['collection' => 'accounts|categories|tags']], function () {
+            Route::get('{collection}', [CatalogController::class, 'index']);
+            Route::post('{collection}', [CatalogController::class, 'write']);
+            Route::match(['PUT', 'DELETE'], '{collection}/{id}', [CatalogController::class, 'write'])->whereUuid('id');
+        });
         Route::get('workspace/{workspace?}', [WorkspaceController::class, 'show'])->whereUuid('workspace')->name('workspace');
         Route::put('workspace/{workspace}', [WorkspaceController::class, 'update'])->whereUuid('workspace')->middleware('throttle:10,1');
         Route::put('user/password', [SecurityController::class, 'password'])->middleware('throttle:6,1');

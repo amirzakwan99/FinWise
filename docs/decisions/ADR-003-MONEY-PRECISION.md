@@ -1,5 +1,5 @@
 # ADR 003 — Exact monetary representation
-Status: baseline proposed for implementation
+Status: implemented in Phase 04
 Date: 2026-12-14
 
 ## Decision
@@ -12,7 +12,7 @@ Avoid floating point errors.
 Currency exponent and bounds required; use explicit rounding.
 
 ## Verification
-Implement and verify in applicable phase; record actual evidence.
+See [Phase 04](../phases/PHASE-04-TRANSACTIONS.md), LedgerTest and the concurrent retry and deferred commit checks.
 
 ## Alternatives
 Revisit only through documented decision and regression assessment.

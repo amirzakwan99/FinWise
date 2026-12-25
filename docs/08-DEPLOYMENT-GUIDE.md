@@ -1,5 +1,15 @@
 # Deployment guide
 
+## MVP release checklist
+
+This checklist is pending operator approval and execution. No production deployment is part of Phase 05.
+
+- [ ] Verify the exact image digests, local regression and scan evidence and host headroom. Keep optional services and registration off.
+- [ ] Restore an encrypted PostgreSQL backup into isolation. Verify account totals, posted journal balance per currency, linked corrections and receipt access. Verify separate recovery of APP_KEY and private volumes.
+- [ ] Follow the approved release procedure below. Pause writes while upgrading, apply pending migrations in order and confirm health, private HTTPS, secure sessions and blocked public access.
+- [ ] Check login, workspace isolation, quick add, transfer exclusion, reversal, dashboard dates and mobile masking with a synthetic owner in staging. Verify production readiness without writing synthetic entries into real ledgers.
+- [ ] Record the operator, time, release digests and rollback point. On failure keep writes paused, preserve all new records and follow the rollback rules. Never roll back ledger migrations on a populated system.
+
 ## Manual handoff for an approved release
 
 No release has been published. The following is an operator procedure. Use the [local instructions](../README.md) for development.

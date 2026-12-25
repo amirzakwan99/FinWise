@@ -13,12 +13,12 @@ final class FoundationTest extends TestCase
     public function test_only_completed_phases_are_installed(): void
     {
         $this->assertSame('pgsql', DB::connection()->getDriverName());
-        $this->assertSame(['migrations', 'password_reset_tokens', 'security_events', 'sessions', 'user_settings', 'users', 'workspace_members', 'workspaces'], DB::table('pg_tables')->where('schemaname', 'public')->orderBy('tablename')->pluck('tablename')->all());
+        $this->assertSame(['accounts', 'attachments', 'categories', 'currencies', 'journal_entries', 'journal_lines', 'ledger_accounts', 'migrations', 'password_reset_tokens', 'security_events', 'sessions', 'tags', 'transaction_tags', 'transactions', 'user_settings', 'users', 'workspace_members', 'workspaces'], DB::table('pg_tables')->where('schemaname', 'public')->orderBy('tablename')->pluck('tablename')->all());
         $this->withoutVite()->get('/')->assertOk()->assertInertia(
             fn (AssertableInertia $page) => $page->component('welcome')->where('locale', 'en')
         );
 
-        foreach (['dashboard', 'passkeys', 'household', 'accounts', 'api/v1', 'up', '_inertia/devtools/entries'] as $path) {
+        foreach (['passkeys', 'household', 'api/v1', 'up', '_inertia/devtools/entries'] as $path) {
             $this->get('/'.$path)->assertNotFound();
         }
     }

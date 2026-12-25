@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { usePreference } from "../layouts/ui";
 
 const copy = {
   en: {
@@ -7,7 +7,7 @@ const copy = {
     body: "FinWise is a self-hosted space for your money. Keep your profile and security settings in your own private workspace.",
     more: "About this preview",
     detail:
-      "Sign in with your FinWise email and password. Financial tools are still in development.",
+      "Sign in with your FinWise email and password. Track spending, transfers and balances by currency.",
     theme: "Appearance",
     modes: ["System", "Light", "Dark"],
     label: "Private preview",
@@ -20,7 +20,7 @@ const copy = {
     body: "FinWise ialah ruang kewangan yang anda hos sendiri. Urus profil dan keselamatan dalam ruang kerja peribadi anda.",
     more: "Tentang pratonton ini",
     detail:
-      "Log masuk dengan e-mel dan kata laluan FinWise anda. Alat kewangan masih dalam pembangunan.",
+      "Log masuk dengan e-mel dan kata laluan FinWise anda. Jejaki perbelanjaan, pindahan dan baki mengikut mata wang.",
     theme: "Paparan",
     modes: ["Sistem", "Cerah", "Gelap"],
     label: "Pratonton peribadi",
@@ -35,11 +35,12 @@ export default function Welcome({
   locale: string;
   signedIn?: boolean;
 }) {
-  const [lang, setLang] = useState<keyof typeof copy>(
+  const [lang, setLang] = usePreference(
+    "language",
     locale === "ms" ? "ms" : "en",
   );
-  const [mode, setMode] = useState("system");
-  const t = copy[lang];
+  const [mode, setMode] = usePreference("appearance", "system");
+  const t = copy[lang === "ms" ? "ms" : "en"];
   return (
     <div className="canvas" data-mode={mode} lang={lang}>
       <header>
@@ -80,7 +81,7 @@ export default function Welcome({
           <p className="intro">{t.body}</p>
           <a
             className="action"
-            href={(signedIn ? "/workspace" : "/login") + "?lang=" + lang}
+            href={(signedIn ? "/dashboard" : "/login") + "?lang=" + lang}
           >
             {signedIn
               ? lang === "ms"

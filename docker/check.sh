@@ -33,6 +33,8 @@ dc run --rm --no-deps app php artisan migrate --force
 # Rebuild the empty Phase 00 schema on this disposable database only.
 dc run --rm --no-deps app php artisan migrate:rollback --force
 dc exec -T db psql -U postgres -d finwise -Atc "SELECT tablename FROM pg_tables WHERE schemaname='public'" | grep -x migrations
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_25_000001_create_identity_tables.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_25_000002_create_catalog.php
 dc run --rm --no-deps app php artisan migrate --force
 dc up -d --wait --wait-timeout 90
 dc exec -T app sh -ec '
@@ -77,7 +79,14 @@ echo "Redis and private storage survived recreation"
 backend
 dc exec -T app php artisan migrate --force
 backend
-docker run --rm --env-file .env -e APP_ENV=testing -e CACHE_STORE=array --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" php tests/browser-owner.php
+docker run --rm --env-file .env -e APP_ENV=testing -e CACHE_STORE=array --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" sh -ec '
+ php tests/concurrent.php seed
+ php tests/concurrent.php post &
+ first=$!
+ php tests/concurrent.php post
+ wait "$first"
+ php tests/concurrent.php verify
+ php tests/browser-owner.php'
 docker run --rm --network "container:$(dc ps -q web)" "$COMPOSE_PROJECT_NAME-browser" npm run e2e
 docker stats --no-stream $(dc ps -q)
 for image in "$APP_IMAGE" "$WEB_IMAGE"; do
