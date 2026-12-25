@@ -9,13 +9,15 @@ root=$(pwd)
 if command -v cygpath >/dev/null; then root=$(cygpath -m "$root"); fi
 docker run --rm -v "$root:/src:ro" zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir --redact /src
 sh docker/local-env.sh
+export HTTP_PORT=18081
+sed -i 's/:8080$/:18081/;s/^ALLOW_REGISTRATION=false/ALLOW_REGISTRATION=true/' .env
 dc() { docker compose "$@"; }
 trap 'dc down -v' EXIT
 dc config -q
 dc build app web
 docker build --target test -t "$COMPOSE_PROJECT_NAME-test" .
 docker build --target browser -t "$COMPOSE_PROJECT_NAME-browser" .
-docker run --rm "$COMPOSE_PROJECT_NAME-test" sh -ec '
+docker run --rm --env-file .env -e APP_ENV=testing "$COMPOSE_PROJECT_NAME-test" sh -ec '
  composer validate --strict
  composer audit
  vendor/bin/pint --test
@@ -28,6 +30,10 @@ docker run --rm "$COMPOSE_PROJECT_NAME-browser" sh -ec '
  npm test'
 dc up -d --wait db redis
 dc run --rm --no-deps app php artisan migrate --force
+# Rebuild the empty Phase 00 schema on this disposable database only.
+dc run --rm --no-deps app php artisan migrate:rollback --force
+dc exec -T db psql -U postgres -d finwise -Atc "SELECT tablename FROM pg_tables WHERE schemaname='public'" | grep -x migrations
+dc run --rm --no-deps app php artisan migrate --force
 dc up -d --wait --wait-timeout 90
 dc exec -T app sh -ec '
  for tool in node npm composer phpize gcc make pecl git; do
@@ -37,25 +43,29 @@ dc exec -T app sh -ec '
  test ! -f .env
  php -v
  php artisan route:list'
+docker run --rm --env-file .env -e APP_ENV=production "$APP_IMAGE" sh -ec '
+ unset ALLOW_REGISTRATION
+ routes=$(php artisan route:list --json)
+ if echo "$routes" | grep -Eq "register|passkeys|_boost|_inertia"; then exit 1; fi'
+echo "Production registration and development routes absent"
 dc exec -T web sh -ec '! command -v node && ! command -v npm'
 for service in db redis; do
   test -z "$(docker inspect --format '{{json .HostConfig.PortBindings}}' "$(dc ps -q "$service")" | tr -d '{}')"
 done
 backend() {
- docker run --rm --env-file .env -e APP_ENV=testing --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" php artisan test
+ docker run --rm --env-file .env -e APP_ENV=testing -e CACHE_STORE=array --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" php artisan test
 }
 backend
-docker run --rm --network "container:$(dc ps -q web)" "$COMPOSE_PROJECT_NAME-browser" npm run e2e
-curl -fsS http://127.0.0.1:8080/ready
+curl -fsS http://127.0.0.1:18081/ready
 for service in db redis; do
  dc stop "$service"
  for path in health ready; do
-   response=$(curl -sS --max-time 10 -w '%{http_code}' "http://127.0.0.1:8080/$path")
+   response=$(curl -sS --max-time 10 -w '%{http_code}' "http://127.0.0.1:18081/$path")
    test "$response" = '{"ready":false}503'
    echo "$path returned 503 with $service stopped"
  done
  dc up -d --wait "$service"
- curl -fsS http://127.0.0.1:8080/health
+ curl -fsS http://127.0.0.1:18081/health
 done
 dc exec -T redis redis-cli set smoke persisted
 dc exec -T app sh -c 'echo persisted > storage/app/private/smoke'
@@ -63,9 +73,12 @@ dc down
 dc up -d --wait --wait-timeout 90
 test "$(dc exec -T redis redis-cli get smoke)" = persisted
 test "$(dc exec -T app cat storage/app/private/smoke)" = persisted
+echo "Redis and private storage survived recreation"
 backend
 dc exec -T app php artisan migrate --force
 backend
+docker run --rm --env-file .env -e APP_ENV=testing -e CACHE_STORE=array --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" php tests/browser-owner.php
+docker run --rm --network "container:$(dc ps -q web)" "$COMPOSE_PROJECT_NAME-browser" npm run e2e
 docker stats --no-stream $(dc ps -q)
 for image in "$APP_IMAGE" "$WEB_IMAGE"; do
  docker image inspect "$image" --format '{{.Id}}'

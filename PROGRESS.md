@@ -4,9 +4,9 @@
 project: FinWise
 overall_status: IN_PROGRESS
 current_phase: null
-next_recommended_phase: "01"
-last_updated: 2026-12-25T14:48:26Z
-completed_phases: ["00"]
+next_recommended_phase: "02"
+last_updated: 2026-12-25T15:20:05Z
+completed_phases: ["00", "01"]
 blocked_phases: []
 current_release: null
 ```
@@ -16,7 +16,7 @@ Phase files are canonical; update this derived index after each work session. St
 | Phase | Status | Tasks | Tests | Prerequisites |
 |---|---|---|---|---|
 | [00 Project foundation](docs/phases/PHASE-00-FOUNDATION.md) | COMPLETED | 6/6 | 4 backend, 2 frontend, 8 browser and all gates passed | None |
-| [01 Authentication and workspaces](docs/phases/PHASE-01-AUTHENTICATION.md) | NOT_STARTED | 0/6 | Not run | 00 |
+| [01 Authentication and workspaces](docs/phases/PHASE-01-AUTHENTICATION.md) | COMPLETED | 6/6 | 16 backend, 4 frontend, 12 browser and all local gates passed | 00 |
 | [02 Responsive design system](docs/phases/PHASE-02-DESIGN-SYSTEM.md) | NOT_STARTED | 0/6 | Not run | 00, 01 |
 | [03 Accounts and categories](docs/phases/PHASE-03-ACCOUNTS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02 |
 | [04 Financial ledger and transactions](docs/phases/PHASE-04-TRANSACTIONS.md) | NOT_STARTED | 0/7 | Not run | 00, 01, 02, 03 |
@@ -42,7 +42,7 @@ Phase files are canonical; update this derived index after each work session. St
 | [24 Production hardening](docs/phases/PHASE-24-HARDENING.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04, 05 |
 
 ## Current blockers
-None for Phase 00. All five acceptance checks passed locally. No production deployment or real data authorized.
+None for Phase 01. External mail delivery, production access and real data remain outside the verified scope.
 
 ## Handover
-Completed 1 of 6 MVP phases and 1 of 25 listed phases. See [Phase 00](docs/phases/PHASE-00-FOUNDATION.md) for commands, dependency and image versions, results and resolved failures. The clean-checkout CI script exited 0 on Docker Desktop. Phase 01 remains unstarted and requires a separate request.
+Completed 2 of 6 MVP phases and 2 of 25 listed phases. See [Phase 01](docs/phases/PHASE-01-AUTHENTICATION.md) and [test output](docs/phases/PHASE-01-results.txt). The isolated local CI run exited 0. The existing local stack still needs a rebuild and migration before using the new screens. Follow [owner setup](README.md#first-owner-and-upgrades). Registration defaults off. Phase 02 is eligible and remains unstarted.

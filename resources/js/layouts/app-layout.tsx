@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 
-// The starter's authenticated layout stays unmounted until access control exists.
-export default function AppLayout({ children }: { children?: ReactNode }) {
+export default function AppLayout({
+  children,
+  actions,
+}: {
+  children?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <div className="canvas">
       <header>
@@ -9,8 +14,9 @@ export default function AppLayout({ children }: { children?: ReactNode }) {
           <img src="/finwise.png" alt="" width="40" height="36" />
           FinWise
         </div>
+        {actions}
       </header>
-      <main>{children}</main>
+      <main className="identity">{children}</main>
     </div>
   );
 }

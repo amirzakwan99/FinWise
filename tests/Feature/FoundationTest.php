@@ -10,15 +10,15 @@ use Tests\TestCase;
 
 final class FoundationTest extends TestCase
 {
-    public function test_only_foundation_is_installed(): void
+    public function test_only_completed_phases_are_installed(): void
     {
         $this->assertSame('pgsql', DB::connection()->getDriverName());
-        $this->assertSame(['migrations'], DB::table('pg_tables')->where('schemaname', 'public')->pluck('tablename')->all());
+        $this->assertSame(['migrations', 'password_reset_tokens', 'security_events', 'sessions', 'user_settings', 'users', 'workspace_members', 'workspaces'], DB::table('pg_tables')->where('schemaname', 'public')->orderBy('tablename')->pluck('tablename')->all());
         $this->withoutVite()->get('/')->assertOk()->assertInertia(
             fn (AssertableInertia $page) => $page->component('welcome')->where('locale', 'en')
         );
 
-        foreach (['login', 'register', 'dashboard', 'accounts', 'api/v1', 'up', '_inertia/devtools/entries'] as $path) {
+        foreach (['dashboard', 'passkeys', 'household', 'accounts', 'api/v1', 'up', '_inertia/devtools/entries'] as $path) {
             $this->get('/'.$path)->assertNotFound();
         }
     }
@@ -32,6 +32,7 @@ final class FoundationTest extends TestCase
 
     public function test_database_failure_is_private(): void
     {
+        config(['session.driver' => 'array']);
         DB::shouldReceive('select')->once()->andThrow(new RuntimeException('private'));
         $this->getJson('/health')->assertStatus(503)->assertExactJson(['ready' => false]);
     }

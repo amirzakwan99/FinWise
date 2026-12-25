@@ -4,10 +4,10 @@ const copy = {
   en: {
     title: "Personal finance,",
     accent: "on your terms.",
-    body: "FinWise is a self-hosted space for your money. This early preview holds no accounts or financial records.",
+    body: "FinWise is a self-hosted space for your money. Keep your profile and security settings in your own private workspace.",
     more: "About this preview",
     detail:
-      "Only this welcome page and service checks are available. Sign-in and financial tools are still in development.",
+      "Sign in with your FinWise email and password. Financial tools are still in development.",
     theme: "Appearance",
     modes: ["System", "Light", "Dark"],
     label: "Private preview",
@@ -17,10 +17,10 @@ const copy = {
   ms: {
     title: "Kewangan peribadi,",
     accent: "cara anda.",
-    body: "FinWise ialah ruang kewangan yang anda hos sendiri. Pratonton awal ini tidak menyimpan akaun atau rekod kewangan.",
+    body: "FinWise ialah ruang kewangan yang anda hos sendiri. Urus profil dan keselamatan dalam ruang kerja peribadi anda.",
     more: "Tentang pratonton ini",
     detail:
-      "Hanya halaman ini dan semakan perkhidmatan tersedia. Log masuk dan alat kewangan masih dalam pembangunan.",
+      "Log masuk dengan e-mel dan kata laluan FinWise anda. Alat kewangan masih dalam pembangunan.",
     theme: "Paparan",
     modes: ["Sistem", "Cerah", "Gelap"],
     label: "Pratonton peribadi",
@@ -28,7 +28,13 @@ const copy = {
     footer: "Kewangan peribadi dihos sendiri",
   },
 };
-export default function Welcome({ locale }: { locale: string }) {
+export default function Welcome({
+  locale,
+  signedIn = false,
+}: {
+  locale: string;
+  signedIn?: boolean;
+}) {
   const [lang, setLang] = useState<keyof typeof copy>(
     locale === "ms" ? "ms" : "en",
   );
@@ -72,6 +78,18 @@ export default function Welcome({ locale }: { locale: string }) {
             <em>{t.accent}</em>
           </h1>
           <p className="intro">{t.body}</p>
+          <a
+            className="action"
+            href={(signedIn ? "/workspace" : "/login") + "?lang=" + lang}
+          >
+            {signedIn
+              ? lang === "ms"
+                ? "Ruang kerja"
+                : "My workspace"
+              : lang === "ms"
+                ? "Log masuk"
+                : "Sign in"}
+          </a>
           <details>
             <summary>{t.more}</summary>
             <p>{t.detail}</p>
