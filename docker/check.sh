@@ -30,6 +30,8 @@ docker run --rm "$COMPOSE_PROJECT_NAME-browser" sh -ec '
  npm test'
 dc up -d --wait db redis
 dc run --rm --no-deps app php artisan migrate --force
+# PostgreSQL functions survive table drops. Exercise a reset only on the disposable CI database.
+dc run --rm --no-deps app php artisan migrate:fresh --force
 # Rebuild the empty Phase 00 schema on this disposable database only.
 dc run --rm --no-deps app php artisan migrate:rollback --force
 dc exec -T db psql -U postgres -d finwise -Atc "SELECT tablename FROM pg_tables WHERE schemaname='public'" | grep -x migrations

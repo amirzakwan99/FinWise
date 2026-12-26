@@ -43,5 +43,9 @@ Phase files are canonical; update this derived index after each work session. St
 ## Current blockers
 None for Phase 17. Production and real data remain outside the verified scope.
 
+## Local migration repair · 2026-12-26
+
+Catalog, ledger, reconciliation and investment migrations now replace retained PostgreSQL functions. Verified migration, fresh reset, rollback and rebuild on a disposable database. All 25 backend tests, Pint and PHPStan passed. The earlier local reset removed the previous practice data and owner. Resumed 13 pending migrations with ordinary migrate and verified 14 applied, zero owners and readiness. Restore a backup or bootstrap a new owner before using examples again.
+
 ## Handover
 Completed 6 of 6 MVP phases and 18 of 24 listed phases. See [Phase 17](docs/phases/PHASE-17-REPORTS.md) and [results](docs/phases/PHASE-17-results.txt). Added owner-only queued CSV, XLSX and PDF reporting with date and account filters, retry, confirmed downloads and 24-hour expiry. Rebuild and migrate locally per README. Phase 18 is eligible.

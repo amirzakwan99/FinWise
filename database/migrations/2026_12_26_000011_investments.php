@@ -12,10 +12,10 @@ CREATE TABLE instruments(id uuid PRIMARY KEY,workspace_id uuid NOT NULL REFERENC
 CREATE TABLE investment_prices(id uuid PRIMARY KEY,workspace_id uuid NOT NULL,instrument_id uuid NOT NULL,as_of date NOT NULL,price numeric(18,8) NOT NULL CHECK(price>0),UNIQUE(workspace_id,instrument_id,as_of),FOREIGN KEY(workspace_id,instrument_id) REFERENCES instruments(workspace_id,id));
 CREATE TABLE investment_trades(id uuid PRIMARY KEY,workspace_id uuid NOT NULL,instrument_id uuid NOT NULL,entry_id uuid NOT NULL,seq bigint GENERATED ALWAYS AS IDENTITY,kind text NOT NULL CHECK(kind IN('buy','contribution','sell','dividend','fee')),quantity numeric(18,8) NOT NULL CHECK(quantity>=0),price numeric(18,8),amount bigint NOT NULL CHECK(amount>0),UNIQUE(workspace_id,entry_id),FOREIGN KEY(workspace_id,instrument_id) REFERENCES instruments(workspace_id,id),FOREIGN KEY(workspace_id,entry_id) REFERENCES journal_entries(workspace_id,id));
 CREATE INDEX trade_history ON investment_trades(workspace_id,instrument_id,seq);
-CREATE FUNCTION portfolio_round(n numeric,d numeric) RETURNS numeric LANGUAGE sql IMMUTABLE STRICT AS $$
+CREATE OR REPLACE FUNCTION portfolio_round(n numeric,d numeric) RETURNS numeric LANGUAGE sql IMMUTABLE STRICT AS $$
  SELECT div(n,d)+CASE WHEN mod(n,d)*2>d OR (mod(n,d)*2=d AND mod(div(n,d),2)=1) THEN 1 ELSE 0 END
 $$;
-CREATE FUNCTION holding(w uuid,i uuid,day_end date) RETURNS TABLE(units numeric,basis numeric,realized numeric,distributions numeric,fees numeric,valid boolean,market numeric,priced date) LANGUAGE plpgsql STABLE AS $$
+CREATE OR REPLACE FUNCTION holding(w uuid,i uuid,day_end date) RETURNS TABLE(units numeric,basis numeric,realized numeric,distributions numeric,fees numeric,valid boolean,market numeric,priced date) LANGUAGE plpgsql STABLE AS $$
 DECLARE t record; removed numeric;
 BEGIN
  units:=0; basis:=0; realized:=0; distributions:=0; fees:=0; valid:=true;

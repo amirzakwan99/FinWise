@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · 2026-12-26 · PostgreSQL migration reset
+
+Fixed six PostgreSQL function definitions that prevented migrations from running again after a table reset. Added a disposable reset check to CI.
+
 ## Unreleased · 2026-12-26 · Phase 17 · Reports and data export
 
 Added owner-only queued CSV, XLSX and PDF reporting with date and account filters, retry, confirmed downloads and 24-hour expiry. Local checks passed with 46 backend tests, 7 frontend, 34 browser.

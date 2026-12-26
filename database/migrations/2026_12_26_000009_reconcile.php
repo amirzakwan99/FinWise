@@ -21,7 +21,7 @@ CREATE TABLE reconciliation_lines(workspace_id uuid NOT NULL,session_id uuid NOT
 CREATE TABLE reconciliation_closures(workspace_id uuid NOT NULL,session_id uuid NOT NULL,actor uuid NOT NULL,closed_at timestamptz DEFAULT clock_timestamp(),
  PRIMARY KEY(workspace_id,session_id),FOREIGN KEY(workspace_id,session_id) REFERENCES reconciliations(workspace_id,id),
  FOREIGN KEY(workspace_id,actor) REFERENCES workspace_members(workspace_id,user_id));
-CREATE FUNCTION protect_statement() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION protect_statement() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF TG_TABLE_NAME='reconciliation_lines' AND TG_OP<>'UPDATE' THEN
  PERFORM 1 FROM reconciliations WHERE id=coalesce(NEW.session_id,OLD.session_id) FOR UPDATE;

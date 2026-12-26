@@ -56,7 +56,7 @@ CREATE TABLE attachments (
  mime text NOT NULL CHECK(mime IN ('image/png','image/jpeg')), content text NOT NULL CHECK(length(content)<=1048576),
  UNIQUE(workspace_id,entry_id), FOREIGN KEY(workspace_id,entry_id) REFERENCES transactions
 );
-CREATE FUNCTION guard_journal() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION guard_journal() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF TG_TABLE_NAME='journal_entries' THEN
    IF OLD.status='draft' AND TG_OP='UPDATE' AND NEW.status='posted' AND (to_jsonb(NEW)-'status')=(to_jsonb(OLD)-'status') THEN RETURN NEW; END IF;
@@ -72,7 +72,7 @@ CREATE TRIGGER line_guard BEFORE INSERT OR UPDATE OR DELETE ON journal_lines FOR
 CREATE TRIGGER transaction_guard BEFORE INSERT OR UPDATE OR DELETE ON transactions FOR EACH ROW EXECUTE FUNCTION guard_journal();
 CREATE TRIGGER tag_guard BEFORE INSERT OR UPDATE OR DELETE ON transaction_tags FOR EACH ROW EXECUTE FUNCTION guard_journal();
 CREATE TRIGGER file_guard BEFORE INSERT OR UPDATE OR DELETE ON attachments FOR EACH ROW EXECUTE FUNCTION guard_journal();
-CREATE FUNCTION check_posting() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION check_posting() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF NEW.status='posted' AND NOT EXISTS (
  SELECT 1 FROM journal_lines WHERE workspace_id=NEW.workspace_id AND entry_id=NEW.id

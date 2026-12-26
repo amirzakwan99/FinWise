@@ -32,7 +32,7 @@ CREATE TABLE tags (
  name varchar(80) NOT NULL, archived_at timestamptz, created_at timestamptz DEFAULT now(), updated_at timestamptz DEFAULT now(),
  UNIQUE(workspace_id,id), UNIQUE(workspace_id,name)
 );
-CREATE FUNCTION seed_categories() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE OR REPLACE FUNCTION seed_categories() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  INSERT INTO categories(workspace_id,name) SELECT NEW.id,unnest(ARRAY['Food','Housing','Transport','Salary']);
  RETURN NEW;

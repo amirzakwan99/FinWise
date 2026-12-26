@@ -17,6 +17,17 @@ curl -fsS http://127.0.0.1:8080/ready
 
 Open [FinWise](http://127.0.0.1:8080/). Both `/health` and `/ready` require a PostgreSQL query and Redis PONG. A failed dependency returns HTTP 503 without diagnostics. Check `docker compose ps` and `docker compose logs --tail=50 app web` for startup issues. Use `docker compose down` to stop while retaining volumes. Rebuild after edits and repeat startup. Keep the generated keys with their volumes. Changing initialization variables alone cannot rotate existing database passwords.
 
+## If a local reset failed
+
+For normal upgrades use `migrate --force`. **`migrate:fresh` deletes all tables, including logins and financial records.** If a reset already stopped at “function seed_categories already exists”, rebuild with the fixed migrations and finish the pending steps.
+
+```bash
+docker compose build app
+docker compose run --rm --no-deps app php artisan migrate --force
+```
+
+This repairs the schema only. Restore a backup if you need the original data. For a new empty installation, follow the first-owner instructions below.
+
 ## First owner and upgrades
 
 For an existing installation, retain .env, APP_KEY, database credentials and volumes. Skip the local-env command and run the build, migration and startup steps above. Encrypted sessions now use PostgreSQL even if an old .env still contains SESSION_DRIVER=redis. Redis continues to serve the cache, throttles and queue. Existing anonymous sessions expire. Migrations add identity, catalog and ledger tables in sequence. Existing workspaces receive category templates. Existing accounts retain zero balances until activity is posted. Use forward migrations and keep backups. Rolling back these migrations drops financial records.
