@@ -1,9 +1,5 @@
 # Changelog
 
-## Unreleased · 2026-12-26 · Portainer
-
-Added a Git-managed Docker Standalone stack. Successful main releases publish the scanned app and web images to GHCR and update both digest pins together on the portainer branch. Deployment and migrations remain manual.
-
 ## Unreleased · 2026-12-26 · Dashboard
 
 Right-aligned period-end balances so account names no longer shift the amounts.

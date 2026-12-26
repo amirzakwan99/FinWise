@@ -1,14 +1,9 @@
 name: Foundation
-on:
-  push:
-    branches-ignore: [portainer]
-    tags: ['**']
-  pull_request:
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   smoke:
-    if: github.event_name != 'push' || github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -16,23 +11,3 @@ jobs:
         with:
           persist-credentials: false
       - run: bash docker/check.sh
-  release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    concurrency: finwise-portainer
-    permissions:
-      contents: write
-      packages: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - id: checks
-        run: bash docker/check.sh
-      - name: Publish tested images and update the Portainer branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-          APP_IMAGE: ${{ steps.checks.outputs.app }}
-          WEB_IMAGE: ${{ steps.checks.outputs.web }}
-        run: bash docker/publish.sh

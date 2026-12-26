@@ -3,10 +3,6 @@ Sign in to a private workspace with English and Malay preferences. Use synthetic
 
 Self-hosted personal finance manager: Laravel + React, PostgreSQL, Redis, mobile-first PWA, MYR default. MVP phases 00–05. The roadmap has 24 phases. Optional enhancements can be selected independently once their prerequisites are met.
 
-For Umbrel, follow the [Git-managed Portainer setup](docs/PORTAINER.md). Push to main, wait for the release, then select **Pull and redeploy**.
-
-For Umbrel, follow the [Git-managed Portainer setup](docs/PORTAINER.md). Push to main, wait for the release, then select **Pull and redeploy**.
-
 ## Local start
 Use Linux or Windows with Docker Desktop in Linux container mode and WSL2 integration. Clone inside the WSL home directory for speed. Run these commands from the directory containing `artisan` in Bash with OpenSSL, curl and Docker Compose v2 or later. Docker supplies PHP, Composer and Node. Git Bash also works with Docker Desktop.
 
