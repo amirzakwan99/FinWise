@@ -1,5 +1,7 @@
 # Deployment guide
 
+For the Git-managed Docker Standalone stack, use the [Portainer setup](PORTAINER.md) and the same backup and readiness gates below. The manual image handoff is an alternative.
+
 ## MVP release checklist
 
 This checklist is pending operator approval and execution. No production deployment is part of Phase 05.

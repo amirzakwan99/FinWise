@@ -135,3 +135,6 @@ for image in "$APP_IMAGE" "$WEB_IMAGE"; do
    cat > /tmp/image.tar
    trivy image --no-progress --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --input /tmp/image.tar'
 done
+if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
+  printf 'app=%s\nweb=%s\n' "$APP_IMAGE" "$WEB_IMAGE" >> "$GITHUB_OUTPUT"
+fi

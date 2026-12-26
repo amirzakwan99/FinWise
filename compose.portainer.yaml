@@ -1,0 +1,136 @@
+x-runtime: &runtime
+  image: ${APP_IMAGE:?Missing release app image}
+  dns_opt: ["timeout:1", "attempts:1"]
+  environment:
+    APP_ENV: production
+    APP_DEBUG: "false"
+    APP_URL: ${APP_URL:?Set private HTTPS origin}
+    APP_LOCALE: ${APP_LOCALE:-en}
+    SESSION_SECURE_COOKIE: "true"
+    SESSION_SAME_SITE: lax
+    ALLOW_REGISTRATION: "false"
+    DB_CONNECTION: pgsql
+    DB_HOST: db
+    DB_DATABASE: finwise
+    DB_USERNAME: finwise
+    REDIS_CLIENT: predis
+    REDIS_HOST: redis
+    CACHE_STORE: redis
+    QUEUE_CONNECTION: redis
+    QUEUE_FAILED_DRIVER: "null"
+    REDIS_QUEUE_RETRY_AFTER: "90"
+    LOG_CHANNEL: stderr
+    LOG_LEVEL: warning
+    MAIL_MAILER: array
+    FEATURE_BUDGETS_ENABLED: "${FEATURE_BUDGETS_ENABLED:-false}"
+    FEATURE_RECURRING_ENABLED: "${FEATURE_RECURRING_ENABLED:-false}"
+    FEATURE_REPORTS_ENABLED: "${FEATURE_REPORTS_ENABLED:-false}"
+    FEATURE_CALENDAR_ENABLED: "${FEATURE_CALENDAR_ENABLED:-false}"
+    FEATURE_NETWORTH_ENABLED: "${FEATURE_NETWORTH_ENABLED:-false}"
+    FEATURE_INVESTMENTS_ENABLED: "${FEATURE_INVESTMENTS_ENABLED:-false}"
+    FEATURE_DEBTS_ENABLED: "${FEATURE_DEBTS_ENABLED:-false}"
+    FEATURE_ANALYTICS_ENABLED: "${FEATURE_ANALYTICS_ENABLED:-false}"
+    FEATURE_RECONCILE_ENABLED: "${FEATURE_RECONCILE_ENABLED:-false}"
+    FEATURE_IMPORTS_ENABLED: "${FEATURE_IMPORTS_ENABLED:-false}"
+    FEATURE_SAVINGS_ENABLED: "${FEATURE_SAVINGS_ENABLED:-false}"
+    FEATURE_COMMITMENTS_ENABLED: "${FEATURE_COMMITMENTS_ENABLED:-false}"
+    APP_KEY: ${APP_KEY:?Generate APP_KEY}
+    DB_PASSWORD: ${DB_PASSWORD:?Generate DB_PASSWORD}
+    PGCONNECT_TIMEOUT: "2"
+  restart: unless-stopped
+  networks: [data]
+  volumes: [private:/srv/storage/app/private]
+  depends_on:
+    db: {condition: service_healthy}
+    redis: {condition: service_healthy}
+x-probe: &probe
+  interval: 10s
+  timeout: 5s
+  retries: 5
+  start_period: 10s
+services:
+  db:
+    image: postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
+    restart: unless-stopped
+    mem_limit: 768m
+    shm_size: 256m
+    networks: [data]
+    volumes: [pgdata:/var/lib/postgresql]
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Generate POSTGRES_PASSWORD}
+      POSTGRES_DB: finwise
+      DB_PASSWORD: ${DB_PASSWORD:?Generate DB_PASSWORD}
+    # Keep initialization inside the container so remote Docker hosts need no checkout.
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        cat > /docker-entrypoint-initdb.d/01-role.sh <<'INIT'
+        #!/bin/sh
+        set -eu
+        psql -v ON_ERROR_STOP=1 --username postgres --dbname finwise <<'SQL'
+        \getenv password DB_PASSWORD
+        CREATE ROLE finwise LOGIN PASSWORD :'password';
+        GRANT USAGE, CREATE ON SCHEMA public TO finwise;
+        SQL
+        INIT
+        chmod 755 /docker-entrypoint-initdb.d/01-role.sh
+        exec docker-entrypoint.sh "$$@"
+      - finwise-init
+    command: postgres -c shared_buffers=128MB -c work_mem=4MB -c maintenance_work_mem=64MB -c max_connections=30 -c effective_cache_size=512MB
+    healthcheck:
+      <<: *probe
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, postgres, -d, finwise]
+  redis:
+    image: redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    mem_limit: 128m
+    networks: [data]
+    volumes: [redisdata:/data]
+    command: redis-server --maxmemory 80mb --maxmemory-policy noeviction --appendonly yes
+    healthcheck:
+      <<: *probe
+      test: [CMD, redis-cli, ping]
+  app:
+    <<: *runtime
+    networks: [front, data]
+    mem_limit: 384m
+    healthcheck:
+      <<: *probe
+      test: [CMD, php, -r, "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+  worker:
+    <<: *runtime
+    mem_limit: 256m
+    stop_grace_period: 75s
+    command: php artisan queue:work --sleep=3 --timeout=60 --tries=3 --max-jobs=500 --max-time=3600 --memory=160
+    healthcheck:
+      <<: *probe
+      test: [CMD-SHELL, "grep -aq queue:work /proc/1/cmdline"]
+  scheduler:
+    <<: *runtime
+    mem_limit: 128m
+    command: php artisan schedule:work
+    healthcheck:
+      <<: *probe
+      test: [CMD-SHELL, "grep -aq schedule:work /proc/1/cmdline"]
+  web:
+    image: ${WEB_IMAGE:?Missing release web image}
+    restart: unless-stopped
+    mem_limit: 64m
+    depends_on:
+      app: {condition: service_healthy}
+    networks: [front]
+    ports: ["127.0.0.1:${HTTP_PORT:-8080}:8080"]
+    environment:
+      APP_URL: ${APP_URL:?Set private HTTPS origin}
+    healthcheck:
+      <<: *probe
+      test: ["CMD-SHELL", 'wget -qO- --header="Host: $${APP_URL#*://}" http://127.0.0.1:8080/health']
+networks:
+  data: {internal: true}
+  front: {}
+volumes:
+  private: {}
+  pgdata: {}
+  redisdata: {}
