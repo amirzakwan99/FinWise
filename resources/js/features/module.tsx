@@ -1,5 +1,5 @@
 import { useState, useContext, type ReactNode, type FormEvent } from "react";
-import { write } from "./request";
+import { idempotencyKey, write } from "./request";
 import { Preferences, words } from "../layouts/ui";
 export function decimal(minor: string, digits: number) {
   const value = minor.padStart(digits + 1, "0");
@@ -34,7 +34,7 @@ export function Submit({
   const t = words[lang];
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [key] = useState(() => crypto.randomUUID());
+  const [key] = useState(idempotencyKey);
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy || (confirmText && !confirm(confirmText))) return;

@@ -29,6 +29,9 @@ test("create an allocation", async ({ page }) => {
   await page.getByLabel("Name", { exact: true }).fill("Goal cash");
   await page.getByRole("button", { name: "Create" }).click();
   await expect(page.getByRole("article").first()).toBeVisible();
+  await page.addInitScript(() => {
+    Object.defineProperty(window.crypto, "randomUUID", { value: undefined });
+  });
   await page.goto("/savings");
   await page.getByLabel("Goal name").fill("Trip");
   await page.getByLabel("Target · MYR").fill("500");

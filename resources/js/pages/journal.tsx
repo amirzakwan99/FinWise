@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import AppLayout, { enabled } from "../layouts/app-layout";
 import { Amount, Dates, Field, Notice, words, type Lang } from "../layouts/ui";
-import { write } from "../features/request";
+import { idempotencyKey, write } from "../features/request";
 export const activity = {
   en: {
     income: "Income",
@@ -138,7 +138,7 @@ export default function Journal({
   const currency = active.find((a) => a.id === account)?.currency;
   const [kind, setKind] = useState<Kind>("expense");
   const [parts, setParts] = useState(1);
-  const [key] = useState(() => crypto.randomUUID());
+  const [key] = useState(idempotencyKey);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const item = detail?.item;

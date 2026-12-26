@@ -68,6 +68,10 @@ test("private workspace, CSRF, revocation and logout", async ({
     await page.getByRole("button", { name: "Quick actions" }).click();
     await dialog.getByText("Edit profile").click();
     await expect(page).toHaveURL(/#profile/);
+    // Simulate Web Crypto on a plain HTTP LAN origin before opening Activity.
+    await page.addInitScript(() => {
+      Object.defineProperty(window.crypto, "randomUUID", { value: undefined });
+    });
     await page.goto("/accounts");
     await page.getByLabel("Name", { exact: true }).fill("Demo cash");
     await page.getByLabel("Type").selectOption("cash");
