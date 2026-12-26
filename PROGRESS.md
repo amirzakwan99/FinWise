@@ -5,7 +5,7 @@ project: FinWise
 overall_status: IN_PROGRESS
 current_phase: null
 next_recommended_phase: "18"
-last_updated: 2026-12-26T10:18:20Z
+last_updated: 2026-12-26T13:03:35Z
 completed_phases: ["00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17"]
 blocked_phases: []
 current_release: null
@@ -46,6 +46,10 @@ None for Phase 17. Production and real data remain outside the verified scope.
 ## Local migration repair · 2026-12-26
 
 Catalog, ledger, reconciliation and investment migrations now replace retained PostgreSQL functions. Verified migration, fresh reset, rollback and rebuild on a disposable database. All 25 backend tests, Pint and PHPStan passed. The earlier local reset removed the previous practice data and owner. Resumed 13 pending migrations with ordinary migrate and verified 14 applied, zero owners and readiness. Restore a backup or bootstrap a new owner before using examples again.
+
+## Dashboard alignment · 2026-12-26
+
+Phase 05 alignment verified. The built dashboard passed 16 Playwright scenarios with synthetic data. All nine frontend tests, type checking, lint and formatting passed.
 
 ## Handover
 Completed 6 of 6 MVP phases and 18 of 24 listed phases. See [Phase 17](docs/phases/PHASE-17-REPORTS.md) and [results](docs/phases/PHASE-17-results.txt). Added owner-only queued CSV, XLSX and PDF reporting with date and account filters, retry, confirmed downloads and 24-hour expiry. Rebuild and migrate locally per README. Phase 18 is eligible.

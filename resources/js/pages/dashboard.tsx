@@ -254,7 +254,7 @@ function Overview({
           <h2>{t.balances}</h2>
           <small>{t.visibility}</small>
           {accounts.data.map((a) => (
-            <div className="entry" key={a.id}>
+            <div className="entry balance-row" key={a.id}>
               <strong>
                 {a.name} {a.nature === "liability" && " · " + t.owed}
               </strong>

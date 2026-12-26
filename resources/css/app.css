@@ -274,6 +274,18 @@ header .action {
   padding: 1rem 0;
   border-bottom: 1px solid var(--line);
 }
+.balance-row {
+  display: grid;
+  grid-template-columns: minmax(4rem, 1fr) auto auto;
+  overflow-wrap: anywhere;
+}
+.balance-row bdi,
+.balance-row span {
+  text-align: end;
+}
+.balance-row button {
+  grid-column: 3;
+}
 .entry bdi {
   font-weight: bold;
   color: var(--accent);

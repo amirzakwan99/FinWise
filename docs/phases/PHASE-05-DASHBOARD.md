@@ -58,3 +58,7 @@ See Domain/Dashboard/Overview, DashboardController, dashboard.tsx, LedgerTest an
 2026-12-25T15:56:59Z Started Phase 05 after reviewing prerequisites.
 
 2026-12-25T16:03:28Z Verified and completed Phase 05.
+
+2026-12-26T12:57:05Z Added a balance grid in dashboard.tsx and app.css. Edge --headless --dump-dom on synthetic rows verified matching amount edges, rightmost controls and no horizontal overflow at 220, 256, 310, 368 and 600 CSS pixels.
+
+2026-12-26T13:03:35Z Verified the production frontend build with synthetic Inertia props in an isolated Docker container. Playwright checked amount and button alignment and row overflow before hiding, while hidden and after restoring a balance. Chromium and WebKit passed in English and Malay at 320, 390, 768 and 1440 pixels. npm run build, npm test (9 passed), npm run typecheck, npm run lint and npm run format passed. No live database was used.

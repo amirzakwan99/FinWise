@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · 2026-12-26 · Dashboard
+
+Right-aligned period-end balances so account names no longer shift the amounts.
+
 ## Unreleased · 2026-12-26 · PostgreSQL migration reset
 
 Fixed six PostgreSQL function definitions that prevented migrations from running again after a table reset. Added a disposable reset check to CI.
