@@ -10,6 +10,7 @@ import {
 
 export const words = {
   en: {
+    budgets: "Budgets",
     home: "Home",
     activity: "Activity",
     add: "Add",
@@ -33,6 +34,7 @@ export const words = {
     security: "Change password",
   },
   ms: {
+    budgets: "Bajet",
     home: "Utama",
     activity: "Aktiviti",
     add: "Tambah",

@@ -4,9 +4,9 @@
 project: FinWise
 overall_status: IN_PROGRESS
 current_phase: null
-next_recommended_phase: "06"
-last_updated: 2026-12-25T16:03:28Z
-completed_phases: ["00", "01", "02", "03", "04", "05"]
+next_recommended_phase: "07"
+last_updated: 2026-12-26T04:16:09Z
+completed_phases: ["00", "01", "02", "03", "04", "05", "06"]
 blocked_phases: []
 current_release: null
 ```
@@ -21,7 +21,7 @@ Phase files are canonical; update this derived index after each work session. St
 | [03 Accounts and categories](docs/phases/PHASE-03-ACCOUNTS.md) | COMPLETED | 6/6 | 17 backend, 5 frontend, 12 browser | 00, 01, 02 |
 | [04 Financial ledger and transactions](docs/phases/PHASE-04-TRANSACTIONS.md) | COMPLETED | 7/7 | 21 backend, 5 frontend, 12 browser plus concurrency and commit tests | 00, 01, 02, 03 |
 | [05 Financial dashboard](docs/phases/PHASE-05-DASHBOARD.md) | COMPLETED | 6/6 | 22 backend (318 assertions), 5 frontend, 12 browser plus concurrency and commit tests | 00, 01, 02, 03, 04 |
-| [06 Monthly budgets](docs/phases/PHASE-06-BUDGETS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
+| [06 Monthly budgets](docs/phases/PHASE-06-BUDGETS.md) | COMPLETED | 6/6 | 6 budget and 22 core backend, 7 frontend, 12 browser and all local gates passed | 00, 01, 02, 03, 04 |
 | [07 Recurring transactions](docs/phases/PHASE-07-RECURRING.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
 | [08 Financial commitments](docs/phases/PHASE-08-COMMITMENTS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
 | [09 Savings goals](docs/phases/PHASE-09-SAVINGS.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04 |
@@ -41,7 +41,7 @@ Phase files are canonical; update this derived index after each work session. St
 | [24 Production hardening](docs/phases/PHASE-24-HARDENING.md) | NOT_STARTED | 0/6 | Not run | 00, 01, 02, 03, 04, 05 |
 
 ## Current blockers
-None for Phase 05. Production and real data remain outside the verified scope.
+None for Phase 06. Production and real data remain outside the verified scope.
 
 ## Handover
-Completed 6 of 6 MVP phases and 6 of 24 listed phases. See [Phase 05](docs/phases/PHASE-05-DASHBOARD.md) and [results](docs/phases/PHASE-05-results.txt). See Domain/Dashboard/Overview, DashboardController, dashboard.tsx, LedgerTest and e2e/identity.spec.ts. README covers formulas. See docs/08 for the pending operator checklist and docs/15 for the isolated 100,000-entry benchmark. Rebuild and migrate locally per README. Phase 06 is eligible.
+Completed 6 of 6 MVP phases and 7 of 24 listed phases. See [Phase 06](docs/phases/PHASE-06-BUDGETS.md) and [test evidence](docs/phases/PHASE-06-results.txt). The clean suite passed with budgets disabled and enabled. Rebuild and migrate locally, then opt in with FEATURE_BUDGETS_ENABLED=true and recreate application services as documented in [README](README.md). Carry-forward is a manual snapshot. Phase 07 is eligible and remains unstarted.

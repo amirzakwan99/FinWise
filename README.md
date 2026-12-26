@@ -50,6 +50,14 @@ Sign-in opens Home for the current calendar month in the profile time zone. Choo
 
 Choose Accounts and select a tab. Create a cash, asset, e-wallet or liability account and set its display order. MYR is selected initially. The currency table supplies ISO codes and precision. To support additional currencies, add reviewed metadata in an incremental migration and test the precision. Categories start with four editable names in each workspace. Archive preserves history and reserves the name. Accounts start at zero. Once used, currency and asset or liability nature are locked.
 
+## Monthly budgets · optional
+
+Budgets default to off. For an existing local installation, keep your keys and volumes, rebuild and migrate as above with the flag off. Set `FEATURE_BUDGETS_ENABLED=true` in .env and run `docker compose up -d --force-recreate --wait app web worker scheduler`. Open **More → Budgets**. To hide the feature, set the flag to false and recreate the same services. Saved limits remain in PostgreSQL.
+
+Select a month and currency, choose View, then set one positive limit per category. The starting month follows your profile time zone. Only posted expense lines dated in that month count. Splits count once under their exact category, without rolling up to parents. Refunds and reversals reduce usage. Transfers and income do not consume limits. The ledger requires a category for expenses. Any uncategorized or unbudgeted amount stays outside these limits. Archived categories retain read-only history.
+
+Choose **Take a new snapshot** to add unused funds from the previous calendar month for the same category and currency. The amount is capped at the previous allocation including its own snapshot. Overspending and missing limits contribute zero. Later corrections change the earlier month's usage immediately. To include them in a later snapshot, edit and refresh each affected month in order. **Keep current snapshot** preserves it and **None** clears it. This does not move money. Warnings appear on the page when spending reaches or exceeds the allocation and clear on the next read once usage drops below it.
+
 ## Activity and corrections
 
 Open Quick actions → Add. Select Opening balance once per account to record its initial balance against equity. Enter a positive amount in the displayed currency, using a decimal point where appropriate. The default date uses your profile time zone. Select Expense for a purchase including a credit card purchase, Transfer to repay a card or move money between same-currency accounts, and Refund to reduce an expense. Splits must equal the total. Receipts are private PNG or JPEG images up to 768 KiB stored in PostgreSQL. Keep notes and receipts free of credentials.

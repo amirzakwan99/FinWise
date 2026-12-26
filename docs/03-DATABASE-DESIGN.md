@@ -6,7 +6,7 @@ PostgreSQL 18; UUID/ULID public IDs, workspace_id on all scoped records, composi
 |01|users, workspaces, workspace_members (unique workspace/user), user_settings, sessions; owner membership|
 |03|currencies(code, exponent), accounts(workspace, currency, nature, archived_at), categories(parent), tags|
 |04|ledger_accounts(account/category mapping, nature, currency), journal_entries(workspace, effective_date, status, idempotency_key, reversal_of), journal_lines(entry, ledger_account, currency, signed_minor), transactions(entry), transaction_tags, attachments|
-|06|budgets, budget_categories (unique workspace/category/period/currency)|
+|06|budgets (unique workspace/period/currency), budget_categories (unique workspace/budget/category, revision, carry snapshot), budget_status view (posted spending and live warnings)|
 |07|recurring_transactions, recurring_occurrences (unique template/scheduled date)|
 |08–09|commitments, commitment_payments, savings_goals, goal_contributions|
 |10–11|import_batches, import_rows, import_templates, reconciliations, reconciliation_items|

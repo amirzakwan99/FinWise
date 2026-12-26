@@ -35,7 +35,13 @@ dc run --rm --no-deps app php artisan migrate:rollback --force
 dc exec -T db psql -U postgres -d finwise -Atc "SELECT tablename FROM pg_tables WHERE schemaname='public'" | grep -x migrations
 dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_25_000001_create_identity_tables.php
 dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_25_000002_create_catalog.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_25_000003_create_ledger.php
+dc run --rm --no-deps -e FEATURE_BUDGETS_ENABLED=true app sh -ec '
+ routes=$(php artisan route:list --json)
+ if echo "$routes" | grep -q budgets; then exit 1; fi'
+echo "Budgets absent before migration"
 dc run --rm --no-deps app php artisan migrate --force
+docker run --rm --env-file .env -e APP_ENV=testing -e FEATURE_BUDGETS_ENABLED=true --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" php artisan test tests/Budgets
 dc up -d --wait --wait-timeout 90
 dc exec -T app sh -ec '
  for tool in node npm composer phpize gcc make pecl git; do
@@ -79,6 +85,8 @@ echo "Redis and private storage survived recreation"
 backend
 dc exec -T app php artisan migrate --force
 backend
+sed -i 's/^FEATURE_BUDGETS_ENABLED=false/FEATURE_BUDGETS_ENABLED=true/' .env
+dc up -d --force-recreate --no-deps --wait --wait-timeout 90 app web
 docker run --rm --env-file .env -e APP_ENV=testing -e CACHE_STORE=array --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" sh -ec '
  php tests/concurrent.php seed
  php tests/concurrent.php post &

@@ -86,6 +86,23 @@ test("private workspace, CSRF, revocation and logout", async ({
     await page.getByRole("button", { name: "Post", exact: true }).click();
     await expect(page.locator("a.entry").first()).toContainText("12.34");
     await checkWidth(page);
+    await page.setViewportSize({ width: 320, height: 720 });
+    await more.click();
+    await dialog.getByRole("link", { name: "Budgets" }).click();
+    await page.getByLabel("Monthly limit · MYR").fill("10");
+    await page.getByRole("button", { name: "Save limit" }).click();
+    await expect(page.getByText("Over budget", { exact: true })).toBeVisible();
+    await expect(page.getByRole("article")).toContainText("12.34");
+    await checkWidth(page);
+    await page.getByRole("link", { name: "Edit", exact: true }).click();
+    await page.getByLabel("Monthly limit · MYR").fill("20");
+    await page.getByRole("button", { name: "Save limit" }).click();
+    await expect(page.getByRole("article")).toContainText("7.66");
+    await more.click();
+    await dialog.getByText("Hide amounts").click();
+    await expect(page.locator("article")).toContainText("••••");
+    await dialog.getByText("Hide amounts").click();
+    await dialog.getByText("Close").click();
     await page.goto("/dashboard");
     await expect(page.locator(".metrics")).toContainText("12.34");
     await expect(page.locator(".metrics")).toContainText("No income");
@@ -130,6 +147,9 @@ test("private workspace, CSRF, revocation and logout", async ({
     await change.getByLabel("Confirm password").fill(replacement);
     await Promise.all([
       page.waitForEvent("domcontentloaded"),
+      page
+        .waitForResponse((r) => r.url().endsWith("/user/password"))
+        .then((r) => expect(r.status()).toBe(204)),
       change.getByRole("button").click(),
     ]);
     await page.waitForLoadState("domcontentloaded");

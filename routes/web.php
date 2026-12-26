@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\JournalController;
@@ -8,6 +9,7 @@ use App\Http\Controllers\WorkspaceController;
 use App\Http\Middleware\ProtectLogin;
 use App\Http\Middleware\ResolveWorkspace;
 use App\Http\ReadinessController;
+use App\Support\Capabilities;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -51,6 +53,10 @@ Route::middleware('auth')->group(function () {
     Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->middleware('throttle:6,1')->name('verification.send');
 
     Route::middleware(['verified', ResolveWorkspace::class])->group(function () {
+        if (Capabilities::budgets()) {
+            Route::get('budgets', [BudgetController::class, 'index'])->name('budgets');
+            Route::post('budgets', [BudgetController::class, 'store'])->middleware('throttle:30,1,budgets');
+        }
         Route::get('dashboard', DashboardController::class)->name('dashboard');
         Route::get('transactions/{entry?}', [JournalController::class, 'index'])->whereUuid('entry');
         Route::post('transactions', [JournalController::class, 'store'])->middleware('throttle:60,1');

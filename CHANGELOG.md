@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · 2026-12-26 · Phase 06
+
+Added optional monthly category budgets, exact spending net of refunds, manual carry-forward snapshots and live local warnings. Budgets default to off and use an independent rate limit. Migration 000004 adds two tables and the budget_status view. No new dependencies. The isolated suite passed 6 budget tests, 22 core tests, 7 frontend tests and 12 browser tests, including security regressions. See [verification and handover](docs/phases/PHASE-06-BUDGETS.md).
+
 ## Unreleased · 2026-12-25 · Phase 05
 
 Added the local-month dashboard with date filters, per-currency cash flow, half-even savings rates, accessible charts, paginated balances and recent activity. Reused ledger indexes and the postings view. No schema or dependency changes. Local checks passed with 22 backend (318 assertions), 5 frontend, 12 browser plus concurrency and commit tests.

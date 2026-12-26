@@ -1,3 +1,4 @@
+import { usePage } from "@inertiajs/react";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Preferences,
@@ -8,6 +9,17 @@ import {
   type Lang,
 } from "./ui";
 
+function BudgetLink({ lang }: { lang: Lang }) {
+  const { budgetsEnabled } = usePage().props;
+  return budgetsEnabled === true ? (
+    <a
+      href="/budgets"
+      aria-current={location.pathname === "/budgets" ? "page" : undefined}
+    >
+      {words[lang].budgets}
+    </a>
+  ) : null;
+}
 const routes = [
   { key: "home", href: "/dashboard" },
   { key: "activity", href: "/transactions" },
@@ -75,6 +87,7 @@ export default function AppLayout({
               <a href="/workspace#security">{t.security}</a>
             </Dialog>
             <Dialog label={t.more}>
+              <BudgetLink lang={lang} />
               <a href="/accounts">{t.accounts}</a>
               <a href="/workspace">{t.workspace}</a>
               <label>
