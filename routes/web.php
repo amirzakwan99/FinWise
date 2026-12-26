@@ -53,6 +53,13 @@ Route::middleware('auth')->group(function () {
     Route::post('email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->middleware('throttle:6,1')->name('verification.send');
 
     Route::middleware(['verified', ResolveWorkspace::class])->group(function () {
+        foreach (Capabilities::installed() as $key => $controller) {
+            if ($key === 'reports') {
+                Route::get('reports/{id}', [$controller, 'download'])->whereUuid('id')->middleware('throttle:30,1,downloads');
+            }
+            Route::get($key, [$controller, 'index'])->name($key);
+            Route::post($key, [$controller, 'store'])->middleware('throttle:30,1,'.$key);
+        }
         if (Capabilities::budgets()) {
             Route::get('budgets', [BudgetController::class, 'index'])->name('budgets');
             Route::post('budgets', [BudgetController::class, 'store'])->middleware('throttle:30,1,budgets');

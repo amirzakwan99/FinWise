@@ -12,8 +12,8 @@ RUN npm run build
 FROM composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS composer
 FROM php:8.5-fpm-alpine@sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c AS php
 WORKDIR /srv
-RUN apk add --no-cache libpq && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev \
- && docker-php-ext-install pdo_pgsql pcntl \
+RUN apk add --no-cache libpq libzip && apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev libzip-dev \
+ && docker-php-ext-install pdo_pgsql pcntl zip \
  && apk del .build-deps \
  && rm -rf /var/lib/apt/lists/* /usr/src/php* /usr/local/include/php /usr/local/bin/phpize /usr/local/bin/php-config \
  && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"

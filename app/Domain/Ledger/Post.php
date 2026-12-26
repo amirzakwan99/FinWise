@@ -135,7 +135,23 @@ final class Post
         if ($kind === Kind::Transfer) {
             $to = $accounts[$ids[1]];
 
-            return [[$account, -$amount], [$map($to->nature, $to->id), $amount]];
+            // Internal transfer fees share the same journal and reversal.
+            $lines = [[$account, -$amount], [$map($to->nature, $to->id), $amount]];
+            foreach ($data['charges'] ?? [] as $charge) {
+                $category = $charge['category_id'];
+                if (! DB::table('categories')->where(['workspace_id' => $workspace, 'id' => $category])->whereNull('archived_at')->exists()) {
+                    self::invalid('charges');
+                }
+                $value = Money::minor($charge['amount'], $digits);
+                $amount += $value;
+                if ($amount > 999999999999999999) {
+                    self::invalid('charges');
+                }
+                $lines[] = [$map('expense', null, $category), $value];
+            }
+            $lines[0][1] = -$amount;
+
+            return $lines;
         }
         $sign = $kind === Kind::Expense ? -1 : 1;
         $lines = [[$account, $sign * $amount]];

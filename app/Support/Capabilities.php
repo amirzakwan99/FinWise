@@ -12,6 +12,28 @@ use Throwable;
 
 final class Capabilities
 {
+    /** @return array<string,class-string> */
+    public static function installed(): array
+    {
+        $ready = [];
+        foreach (config('modules') as $key => [$enabled,$table,$controller]) {
+            if (! $enabled) {
+                continue;
+            }
+            try {
+                if (class_exists($controller) && DB::selectOne('SELECT to_regclass(?) IS NOT NULL AS ready', ['public.'.$table])->ready) {
+                    $ready[$key] = $controller;
+
+                    continue;
+                }
+            } catch (Throwable) {
+            }
+            Log::warning("Module {$key} unavailable. Check image, database and migrations before enabling.");
+        }
+
+        return $ready;
+    }
+
     public static function budgets(): bool
     {
         if (! config('features.budgets')) {

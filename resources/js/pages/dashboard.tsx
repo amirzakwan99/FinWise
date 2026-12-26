@@ -68,6 +68,7 @@ type Account = {
   archived_at?: string;
 };
 type Props = {
+  goalCount?: number;
   lang: Lang;
   workspace: string;
   from: string;
@@ -152,6 +153,7 @@ function Chart({
   );
 }
 function Overview({
+  goalCount,
   workspace,
   from,
   to,
@@ -168,6 +170,12 @@ function Overview({
     <div className="book overview">
       <p className="eyebrow">{workspace}</p>
       <h1>{t.heading}</h1>
+      {goalCount !== undefined && (
+        <a className="text-link" href="/savings">
+          {lang === "ms" ? "Matlamat aktif" : "Active savings goals"} ·{" "}
+          {goalCount}
+        </a>
+      )}
       <form
         className="search"
         onSubmit={(e) => {

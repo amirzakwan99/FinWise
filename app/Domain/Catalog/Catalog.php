@@ -6,6 +6,7 @@ namespace App\Domain\Catalog;
 
 use App\Domain\Identity\Audit;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -42,7 +43,14 @@ final class Catalog
                 }
             }
             if ($id) {
-                $records->where('id', $id)->update($fields + ['updated_at' => now()]);
+                try {
+                    $records->where('id', $id)->update($fields + ['updated_at' => now()]);
+                } catch (QueryException $error) {
+                    if ($error->getCode() === '23503') {
+                        abort(409);
+                    }
+                    throw $error;
+                }
             } else {
                 $id = (string) Str::uuid();
                 DB::table($table)->insert($fields + ['id' => $id, 'workspace_id' => $workspace]);

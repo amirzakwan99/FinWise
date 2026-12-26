@@ -40,7 +40,31 @@ dc run --rm --no-deps -e FEATURE_BUDGETS_ENABLED=true app sh -ec '
  routes=$(php artisan route:list --json)
  if echo "$routes" | grep -q budgets; then exit 1; fi'
 echo "Budgets absent before migration"
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000004_create_budgets.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000005_recurring.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000006_commitments.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000007_savings.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000008_imports.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000009_reconcile.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000010_debts.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000011_investments.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000012_networth.php
+dc run --rm --no-deps app php artisan migrate --force --path=database/migrations/2026_12_26_000013_calendar.php
 dc run --rm --no-deps app php artisan migrate --force
+module_test() {
+ docker run --rm --env-file .env -e APP_ENV=testing -e "FEATURE_${1}_ENABLED=true" --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" php artisan test "tests/Modules/${2}Test.php"
+}
+module_test COMMITMENTS Commitments
+module_test SAVINGS Savings
+module_test IMPORTS Imports
+module_test RECONCILE Reconcile
+module_test ANALYTICS Analytics
+module_test DEBTS Debts
+module_test INVESTMENTS Investments
+module_test NETWORTH Networth
+module_test CALENDAR Calendar
+module_test REPORTS Reports
+module_test RECURRING Recurring
 docker run --rm --env-file .env -e APP_ENV=testing -e FEATURE_BUDGETS_ENABLED=true --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" php artisan test tests/Budgets
 dc up -d --wait --wait-timeout 90
 dc exec -T app sh -ec '
@@ -85,8 +109,8 @@ echo "Redis and private storage survived recreation"
 backend
 dc exec -T app php artisan migrate --force
 backend
-sed -i 's/^FEATURE_BUDGETS_ENABLED=false/FEATURE_BUDGETS_ENABLED=true/' .env
-dc up -d --force-recreate --no-deps --wait --wait-timeout 90 app web
+sed -i -E 's/^(FEATURE_[A-Z_]+_ENABLED)=false$/\1=true/' .env
+dc up -d --force-recreate --no-deps --wait --wait-timeout 90 app web worker
 docker run --rm --env-file .env -e APP_ENV=testing -e CACHE_STORE=array --network "${COMPOSE_PROJECT_NAME}_data" "$COMPOSE_PROJECT_NAME-test" sh -ec '
  php tests/concurrent.php seed
  php tests/concurrent.php post &
@@ -94,6 +118,12 @@ docker run --rm --env-file .env -e APP_ENV=testing -e CACHE_STORE=array --networ
  php tests/concurrent.php post
  wait "$first"
  php tests/concurrent.php verify
+ php tests/recurring-workers.php seed
+ php tests/recurring-workers.php run &
+ first=$!
+ php tests/recurring-workers.php run
+ wait "$first"
+ php tests/recurring-workers.php verify
  php tests/browser-owner.php'
 docker run --rm --network "container:$(dc ps -q web)" "$COMPOSE_PROJECT_NAME-browser" npm run e2e
 docker stats --no-stream $(dc ps -q)

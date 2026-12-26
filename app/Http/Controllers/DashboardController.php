@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Domain\Dashboard\Overview;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -25,6 +26,10 @@ final class DashboardController
 
             return $overview->read($ws->id, $from, $to);
         });
+
+        if (Route::has('savings')) {
+            $data['goalCount'] = DB::table('savings_goals')->where('workspace_id', $ws->id)->whereNull('archived_at')->count();
+        }
 
         return Inertia::render('dashboard', $data + ['lang' => $settings->locale, 'workspace' => $ws->name]);
     }

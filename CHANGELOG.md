@@ -1,5 +1,49 @@
 # Changelog
 
+## Unreleased · 2026-12-26 · Phase 17 · Reports and data export
+
+Added owner-only queued CSV, XLSX and PDF reporting with date and account filters, retry, confirmed downloads and 24-hour expiry. Local checks passed with 46 backend tests, 7 frontend, 34 browser.
+
+## Unreleased · 2026-12-26 · Phase 16 · Financial calendar
+
+Added timezone-aware manual events, a responsive month and agenda, read-only schedule providers and privacy-confirmed ICS export. Local checks passed with 44 backend tests, 7 frontend, 32 browser.
+
+## Unreleased · 2026-12-26 · Phase 15 · Net worth tracking
+
+Added dated manual valuations, direct FX, coverage, versioned daily snapshots and a 60-point history. Local checks passed with 43 backend tests, 7 frontend, 30 browser.
+
+## Unreleased · 2026-12-26 · Phase 14 · Investment tracking
+
+Added manual holdings, dated prices, weighted-average basis and absolute returns after fees. Local checks passed with 42 backend tests, 7 frontend, 28 browser.
+
+## Unreleased · 2026-12-26 · Phase 13 · Debt and loan management
+
+Added liability openings, estimated schedules, overrides and actual split payments with optional bill allocation. Local checks passed with 41 backend tests, 7 frontend, 26 browser.
+
+## Unreleased · 2026-12-26 · Phase 12 · Analytics
+
+Added per-currency analytics, category detail, cash flow and read-only scenarios. Local checks passed with 39 backend tests, 7 frontend, 24 browser.
+
+## Unreleased · 2026-12-26 · Phase 11 · Reconciliation
+
+Added statement reconciliation, cleared markers, reviewed ledger adjustments and immutable closures. Local checks passed with 38 backend tests, 7 frontend, 22 browser.
+
+## Unreleased · 2026-12-26 · Phase 10 · Statement imports
+
+Added optional streaming CSV preview, editable mappings, duplicate review, queued posting and reversal-based undo. Local checks passed with 37 backend tests, 7 frontend, 20 browser.
+
+## Unreleased · 2026-12-26 · Phase 09 · Savings goals
+
+Added designated savings, transfer-linked contributions, withdrawals, account funding gaps and an optional dashboard link. Local checks passed with 34 backend tests, 7 frontend, 18 browser.
+
+## Unreleased · 2026-12-26 · Phase 08 · Financial commitments
+
+Added optional dated commitments, overdue warnings and partial payments with atomic expense linkage. Local checks passed with 33 backend tests, 7 frontend, 16 browser.
+
+## Unreleased · 2026-12-26 · Phase 07 · Recurring transactions
+
+Added optional recurring income and expenses with manual confirmation, automatic posting by opt-in and bounded retries. Local checks passed with 3 + 6 + 22 backend suites, 7 frontend, 14 browser.
+
 ## Unreleased · 2026-12-26 · Phase 06
 
 Added optional monthly category budgets, exact spending net of refunds, manual carry-forward snapshots and live local warnings. Budgets default to off and use an independent rate limit. Migration 000004 adds two tables and the budget_status view. No new dependencies. The isolated suite passed 6 budget tests, 22 core tests, 7 frontend tests and 12 browser tests, including security regressions. See [verification and handover](docs/phases/PHASE-06-BUDGETS.md).

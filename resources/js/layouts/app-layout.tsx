@@ -9,6 +9,32 @@ import {
   type Lang,
 } from "./ui";
 
+const names: Record<string, [string, string]> = {
+  commitments: ["Commitments", "Komitmen"],
+  savings: ["Savings", "Simpanan"],
+  imports: ["CSV imports", "Import CSV"],
+  reconcile: ["Reconciliation", "Penyelarasan"],
+  analytics: ["Analytics", "Analisis"],
+  debts: ["Loans", "Pinjaman"],
+  investments: ["Investments", "Pelaburan"],
+  networth: ["Net worth", "Nilai bersih"],
+  calendar: ["Calendar", "Kalendar"],
+  reports: ["Reports", "Laporan"],
+  recurring: ["Recurring", "Berulang"],
+};
+function ModuleLinks({ lang }: { lang: Lang }) {
+  const { modules } = usePage().props;
+  return Array.isArray(modules)
+    ? modules.map(
+        (key: string) =>
+          names[key] && (
+            <a key={key} href={"/" + key}>
+              {names[key][lang === "en" ? 0 : 1]}
+            </a>
+          ),
+      )
+    : null;
+}
 function BudgetLink({ lang }: { lang: Lang }) {
   const { budgetsEnabled } = usePage().props;
   return budgetsEnabled === true ? (
@@ -87,6 +113,7 @@ export default function AppLayout({
               <a href="/workspace#security">{t.security}</a>
             </Dialog>
             <Dialog label={t.more}>
+              <ModuleLinks lang={lang} />
               <BudgetLink lang={lang} />
               <a href="/accounts">{t.accounts}</a>
               <a href="/workspace">{t.workspace}</a>

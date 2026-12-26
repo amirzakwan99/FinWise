@@ -13,6 +13,6 @@ class HandleInertiaRequests extends Middleware
     /** @return array<string,mixed> */
     public function share(Request $request): array
     {
-        return parent::share($request) + ['budgetsEnabled' => Route::has('budgets')];
+        return parent::share($request) + ['modules' => array_values(array_filter(array_keys(config('modules')), fn ($key) => Route::has((string) $key))), 'budgetsEnabled' => Route::has('budgets')];
     }
 }

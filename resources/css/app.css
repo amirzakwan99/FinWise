@@ -371,6 +371,17 @@ header .action {
   --accent: light-dark(#983619, #ffb194);
   border-color: var(--accent);
 }
+.book h1 + .columns {
+  margin-top: 1.4rem;
+}
+.identity input[type="checkbox"] {
+  width: 44px;
+  cursor: pointer;
+}
+.private-shell dialog {
+  max-height: 85svh;
+  overflow: auto;
+}
 .book {
   max-width: 68rem;
   margin: auto;
@@ -549,5 +560,27 @@ bdi {
 @media (prefers-reduced-motion: no-preference) {
   .private-shell nav :is(a, button) {
     transition: background-color 0.16s;
+  }
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.calendar-grid button {
+  display: grid;
+  justify-items: center;
+  min-height: 48px;
+}
+.calendar-grid button[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+}
+@media (max-width: 600px) {
+  .calendar-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .calendar-grid i {
+    display: none;
   }
 }

@@ -23,6 +23,13 @@ final class Money
         return (int) $minor;
     }
 
+    public static function decimal(int $minor, int $digits): string
+    {
+        $value = str_pad((string) abs($minor), $digits + 1, '0', STR_PAD_LEFT);
+
+        return ($minor < 0 ? '-' : '').($digits ? substr($value, 0, -$digits).'.'.substr($value, -$digits) : $value);
+    }
+
     private static function invalid(): never
     {
         throw ValidationException::withMessages(['amount' => 'invalid']);

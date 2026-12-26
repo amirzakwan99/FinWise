@@ -1,0 +1,233 @@
+2026-12-26T10:06:24Z Docker Desktop isolated bash docker/check.sh exit 0
+6:32AM INF no leaks found
+./composer.json is valid
+No security vulnerability advisories found.
+PASS   ......................................................... 102 files
+[OK] No errors
+found 0 vulnerabilities
+All matched files use Prettier code style!
+✓ resources/js/pages/budgets.test.ts (2 tests) 5ms
+✓ resources/js/layouts/ui.test.tsx (1 test) 48ms
+✓ resources/js/pages/welcome.test.tsx (1 test) 88ms
+✓ resources/js/pages/identity.test.tsx (2 tests) 50ms
+✓ resources/js/layouts/app-layout.test.tsx (1 test) 71ms
+Test Files  5 passed (5)
+Tests  7 passed (7)
+2026_12_25_000001_create_identity_tables ...................... 24.56ms DONE
+2026_12_25_000002_create_catalog ............................... 9.28ms DONE
+2026_12_25_000003_create_ledger ............................... 15.09ms DONE
+2026_12_26_000004_create_budgets ............................... 7.05ms DONE
+2026_12_26_000005_recurring .................................... 7.99ms DONE
+2026_12_26_000006_commitments .................................. 5.77ms DONE
+2026_12_26_000007_savings ...................................... 5.84ms DONE
+2026_12_26_000008_imports ...................................... 7.46ms DONE
+2026_12_26_000009_reconcile .................................... 7.77ms DONE
+2026_12_26_000010_debts ........................................ 7.15ms DONE
+2026_12_26_000011_investments .................................. 7.84ms DONE
+2026_12_26_000012_networth ..................................... 7.69ms DONE
+2026_12_26_000013_calendar ..................................... 3.43ms DONE
+2026_12_26_000013_calendar ..................................... 5.59ms DONE
+2026_12_26_000012_networth ..................................... 4.71ms DONE
+2026_12_26_000011_investments .................................. 4.92ms DONE
+2026_12_26_000010_debts ........................................ 4.87ms DONE
+2026_12_26_000009_reconcile .................................... 6.92ms DONE
+2026_12_26_000008_imports ...................................... 5.78ms DONE
+2026_12_26_000007_savings ...................................... 4.36ms DONE
+2026_12_26_000006_commitments .................................. 3.83ms DONE
+2026_12_26_000005_recurring .................................... 5.33ms DONE
+2026_12_26_000004_create_budgets ............................... 4.36ms DONE
+2026_12_25_000003_create_ledger ................................ 9.39ms DONE
+2026_12_25_000002_create_catalog ............................... 6.18ms DONE
+2026_12_25_000001_create_identity_tables ...................... 10.27ms DONE
+2026_12_25_000001_create_identity_tables ...................... 29.00ms DONE
+2026_12_25_000002_create_catalog .............................. 13.55ms DONE
+2026_12_25_000003_create_ledger ............................... 19.77ms DONE
+Budgets absent before migration
+2026_12_26_000004_create_budgets ............................... 9.13ms DONE
+2026_12_26_000005_recurring ................................... 11.32ms DONE
+2026_12_26_000006_commitments .................................. 9.83ms DONE
+2026_12_26_000007_savings ...................................... 8.76ms DONE
+2026_12_26_000008_imports ..................................... 11.62ms DONE
+2026_12_26_000009_reconcile ................................... 12.38ms DONE
+2026_12_26_000010_debts ........................................ 9.19ms DONE
+2026_12_26_000011_investments ................................. 46.56ms DONE
+2026_12_26_000012_networth ..................................... 9.70ms DONE
+2026_12_26_000013_calendar ..................................... 5.38ms DONE
+PASS  Tests\Modules\CommitmentsTest
+✓ partial link no double spend and reversal                            0.47s
+✓ cancel scope                                                         0.36s
+Tests:    2 passed (47 assertions)
+PASS  Tests\Modules\SavingsTest
+✓ allocation link reversal and shortfall                               0.62s
+Tests:    1 passed (68 assertions)
+PASS  Tests\Modules\ImportsTest
+✓ review duplicate commit undo and isolation                           0.61s
+✓ post failure and manual retry                                        0.22s
+✓ ten thousand row stream and queue bounds                             0.93s
+Tests:    3 passed (53 assertions)
+PASS  Tests\Modules\ReconcileTest
+✓ statement clear reversal review and adjustment                       0.47s
+Tests:    1 passed (45 assertions)
+PASS  Tests\Modules\AnalyticsTest
+✓ ratios drilldown mixed currencies and projection                     0.59s
+Tests:    1 passed (34 assertions)
+PASS  Tests\Modules\DebtsTest
+✓ rounding and month anchor                                            0.32s
+✓ partial extra and reversal                                           0.44s
+Tests:    2 passed (24 assertions)
+PASS  Tests\Modules\InvestmentsTest
+✓ precision basis dates and income                                     0.63s
+Tests:    1 passed (29 assertions)
+PASS  Tests\Modules\NetworthTest
+✓ mixed snapshot missing rates reversal and recompute                  0.58s
+Tests:    1 passed (21 assertions)
+PASS  Tests\Modules\CalendarTest
+✓ month boundaries zone and ownership                                  0.53s
+Tests:    1 passed (44 assertions)
+PASS  Tests\Modules\RecurringTest
+✓ clamp and leap anchor                                                0.31s
+✓ manual confirmation pause replay and future edit                     0.42s
+✓ bounded backlog failure retry and skip                               0.23s
+Tests:    3 passed (47 assertions)
+PASS  Tests\Budgets\BudgetTest
+✓ month boundary refunds and live warnings                             0.43s
+✓ snapshot is explicit frozen refreshable and capped                   0.28s
+✓ budget writes leave session security throttle available              0.39s
+✓ year boundary missing and overspent sources                          0.25s
+✓ disjoint parent child splits and archive                             0.23s
+✓ scope validation revision and currency separation                    0.41s
+Tests:    6 passed (134 assertions)
+PHP 8.5.14 (cli) (built: Dec 17 2026 14:49:34) (NTS)
+Production registration and development routes absent
+PASS  Tests\Feature\CatalogTest
+✓ catalog scope archive and cycles                                     0.59s
+PASS  Tests\Feature\FoundationTest
+✓ only completed phases are installed                                  0.04s
+✓ real dependencies are ready                                          0.02s
+✓ database failure is private                                          0.01s
+✓ redis failure is private                                             0.02s
+PASS  Tests\Feature\IdentityTest
+✓ registration provisions and requires signed verification             0.22s
+✓ atomic workspace creation rolls back on failure                      0.16s
+✓ workspace is scoped for reads and writes and missing membership      0.33s
+✓ preferences and email changes require validation                     0.33s
+✓ login throttle                                                       1.19s
+✓ session rotation logout and other session revocation                 0.91s
+✓ password change invalidates old reset and sessions                   0.89s
+✓ mail transport failure does not expose the account                   0.37s
+✓ reset delivery expiration and single use                             1.37s
+✓ totp confirmation and single use recovery                            0.79s
+✓ authenticator login requires a fresh code and password changes canc… 0.62s
+✓ operator bootstrap is single use and recovery requires no mail       0.49s
+PASS  Tests\Feature\LedgerTest
+✓ examples retry reversal and immutable mapping                        0.34s
+✓ validation split precision and rollback                              0.30s
+✓ dashboard local period separate totals and bounded queries           0.31s
+✓ private receipt and foreign record scope                             0.37s
+✓ direct sql rejects unbalanced and late changes                       0.22s
+Tests:    22 passed (338 assertions)
+{"ready":true}health returned 503 with db stopped
+ready returned 503 with db stopped
+{"ready":true}health returned 503 with redis stopped
+ready returned 503 with redis stopped
+Redis and private storage survived recreation
+PASS  Tests\Feature\CatalogTest
+✓ catalog scope archive and cycles                                     0.59s
+PASS  Tests\Feature\FoundationTest
+✓ only completed phases are installed                                  0.04s
+✓ real dependencies are ready                                          0.02s
+✓ database failure is private                                          0.01s
+✓ redis failure is private                                             0.02s
+PASS  Tests\Feature\IdentityTest
+✓ registration provisions and requires signed verification             0.20s
+✓ atomic workspace creation rolls back on failure                      0.16s
+✓ workspace is scoped for reads and writes and missing membership      0.34s
+✓ preferences and email changes require validation                     0.33s
+✓ login throttle                                                       1.19s
+✓ session rotation logout and other session revocation                 0.89s
+✓ password change invalidates old reset and sessions                   0.89s
+✓ mail transport failure does not expose the account                   0.38s
+✓ reset delivery expiration and single use                             1.39s
+✓ totp confirmation and single use recovery                            0.78s
+✓ authenticator login requires a fresh code and password changes canc… 0.61s
+✓ operator bootstrap is single use and recovery requires no mail       0.48s
+PASS  Tests\Feature\LedgerTest
+✓ examples retry reversal and immutable mapping                        0.33s
+✓ validation split precision and rollback                              0.29s
+✓ dashboard local period separate totals and bounded queries           0.31s
+✓ private receipt and foreign record scope                             0.37s
+✓ direct sql rejects unbalanced and late changes                       0.21s
+Tests:    22 passed (338 assertions)
+PASS  Tests\Feature\CatalogTest
+✓ catalog scope archive and cycles                                     0.58s
+PASS  Tests\Feature\FoundationTest
+✓ only completed phases are installed                                  0.04s
+✓ real dependencies are ready                                          0.02s
+✓ database failure is private                                          0.01s
+✓ redis failure is private                                             0.02s
+PASS  Tests\Feature\IdentityTest
+✓ registration provisions and requires signed verification             0.20s
+✓ atomic workspace creation rolls back on failure                      0.17s
+✓ workspace is scoped for reads and writes and missing membership      0.34s
+✓ preferences and email changes require validation                     0.33s
+✓ login throttle                                                       1.19s
+✓ session rotation logout and other session revocation                 0.90s
+✓ password change invalidates old reset and sessions                   0.88s
+✓ mail transport failure does not expose the account                   0.37s
+✓ reset delivery expiration and single use                             1.37s
+✓ totp confirmation and single use recovery                            0.76s
+✓ authenticator login requires a fresh code and password changes canc… 0.62s
+✓ operator bootstrap is single use and recovery requires no mail       0.49s
+PASS  Tests\Feature\LedgerTest
+✓ examples retry reversal and immutable mapping                        0.32s
+✓ validation split precision and rollback                              0.30s
+✓ dashboard local period separate totals and bounded queries           0.30s
+✓ private receipt and foreign record scope                             0.37s
+✓ direct sql rejects unbalanced and late changes                       0.21s
+Tests:    22 passed (338 assertions)
+Concurrent retry and deferred commit checks passed
+Concurrent recurring workers passed
+✓   1 [chromium] › e2e/modules.spec.ts:27:1 › create an allocation (1.9s)
+✓   2 [chromium] › e2e/identity.spec.ts:15:1 › private workspace, CSRF, revocation and logout (6.0s)
+✓   3 [chromium] › e2e/modules.spec.ts:42:1 › CSV preview and queued posting (4.8s)
+✓   5 [chromium] › e2e/modules.spec.ts:69:1 › statement difference (668ms)
+✓   4 [chromium] › e2e/identity.spec.ts:168:1 › registration, verification gate and reset screens (1.4s)
+✓   6 [chromium] › e2e/modules.spec.ts:82:1 › read-only scenario (279ms)
+✓   7 [chromium] › e2e/preview.spec.ts:3:3 › preview at 320px (307ms)
+✓   9 [chromium] › e2e/preview.spec.ts:3:3 › preview at 390px (282ms)
+✓  10 [chromium] › e2e/preview.spec.ts:3:3 › preview at 768px (301ms)
+✓   8 [chromium] › e2e/modules.spec.ts:88:1 › loan payment (957ms)
+✓  11 [chromium] › e2e/preview.spec.ts:3:3 › preview at 1440px (300ms)
+✓  12 [chromium] › e2e/modules.spec.ts:105:1 › manual portfolio (845ms)
+✓  14 [chromium] › e2e/modules.spec.ts:121:1 › net worth adapters (335ms)
+✓  15 [chromium] › e2e/modules.spec.ts:132:1 › calendar export (449ms)
+✓  13 [chromium] › e2e/recurring.spec.ts:2:1 › recurring preview and pause (1.7s)
+✓  16 [chromium] › e2e/modules.spec.ts:143:1 › plan a bill (348ms)
+✓  18 [webkit] › e2e/modules.spec.ts:27:1 › create an allocation (5.1s)
+✓  19 [webkit] › e2e/modules.spec.ts:42:1 › CSV preview and queued posting (6.5s)
+✓  20 [webkit] › e2e/modules.spec.ts:69:1 › statement difference (3.9s)
+✓  21 [webkit] › e2e/modules.spec.ts:82:1 › read-only scenario (3.4s)
+✓  17 [webkit] › e2e/identity.spec.ts:15:1 › private workspace, CSRF, revocation and logout (22.1s)
+✓  22 [webkit] › e2e/modules.spec.ts:88:1 › loan payment (4.2s)
+✓  24 [webkit] › e2e/modules.spec.ts:105:1 › manual portfolio (4.1s)
+✓  25 [webkit] › e2e/modules.spec.ts:121:1 › net worth adapters (3.4s)
+✓  23 [webkit] › e2e/identity.spec.ts:168:1 › registration, verification gate and reset screens (9.5s)
+✓  27 [webkit] › e2e/preview.spec.ts:3:3 › preview at 320px (1.4s)
+✓  26 [webkit] › e2e/modules.spec.ts:132:1 › calendar export (3.5s)
+✓  28 [webkit] › e2e/preview.spec.ts:3:3 › preview at 390px (1.4s)
+✓  30 [webkit] › e2e/preview.spec.ts:3:3 › preview at 768px (1.4s)
+✓  31 [webkit] › e2e/preview.spec.ts:3:3 › preview at 1440px (1.4s)
+✓  29 [webkit] › e2e/modules.spec.ts:143:1 › plan a bill (3.5s)
+✓  32 [webkit] › e2e/recurring.spec.ts:2:1 › recurring preview and pause (5.0s)
+32 passed (54.1s)
+bda767318167   finwisecheck218833592-app-1         1.55%     46.93MiB / 384MiB   12.22%    3.09MB / 3.71MB   0B / 111kB      3
+1632b1c58748   finwisecheck218833592-db-1          0.86%     31.08MiB / 768MiB   4.05%     4.85MB / 3.92MB   0B / 1.15MB     10
+5f0514c44528   finwisecheck218833592-redis-1       0.17%     6.117MiB / 128MiB   4.78%     252kB / 123kB     246kB / 201kB   6
+5f98ac06fbd6   finwisecheck218833592-scheduler-1   0.07%     31.69MiB / 128MiB   24.76%    3.39kB / 935B     0B / 0B         1
+c5263fa1a6f2   finwisecheck218833592-web-1         3.45%     11.18MiB / 64MiB    17.47%    762kB / 548kB     0B / 8.19kB     13
+884dc550ca46   finwisecheck218833592-worker-1      0.00%     37.15MiB / 256MiB   14.51%    44.2kB / 122kB    0B / 0B         1
+sha256:894c3c81d7e65e55165487e3f956f576d6a9262a9410a898d5b7b1ad47a4d88e
+│ /tmp/image.tar (alpine 3.25.1)     │     alpine      │        0        │
+│ srv/vendor/composer/installed.json │ composer-vendor │        0        │
+sha256:8cf8f4b3909e6b718b473f4af8e26070b164ee921a94f8612849158aa87d716d
+│ /tmp/image.tar (alpine 3.24.4) │ alpine │        0        │
